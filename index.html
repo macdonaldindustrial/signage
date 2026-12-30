@@ -1,0 +1,2257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MacDonald Industrial Supply — Holiday Digital Signage</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Barlow Condensed', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        holiday: {
+                            950: 'var(--bg-950)',
+                            900: 'var(--bg-900)',
+                            850: 'var(--bg-850)',
+                            800: 'var(--bg-800)',
+                            700: 'var(--bg-700)',
+                            gold: 'var(--accent-secondary)',
+                            brand: '#F37E1C',
+                            crimson: 'var(--accent-primary)',
+                            berry: 'var(--accent-primary-dark)',
+                            emerald: 'var(--accent-tertiary)',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Theme CSS Variables — Balanced Contrast, Distinct Card Surfaces & Crisp Price Boxes */
+        :root,
+        [data-theme="holiday"] {
+            --bg-950: #050d0a;
+            --bg-900: #091712;
+            --bg-850: #11261e;
+            --bg-800: #18352a;
+            --bg-700: #285242;
+            --accent-primary: #DC2626;
+            --accent-primary-dark: #991B1B;
+            --accent-secondary: #FBBF24;
+            --accent-tertiary: #10B981;
+            --card-surface: linear-gradient(180deg, #132c23 0%, #0d1f18 100%);
+            --card-border: rgba(52, 211, 153, 0.22);
+            --badge-primary-bg: #B91C1C;
+            --badge-primary-border: rgba(252, 165, 165, 0.45);
+            --badge-primary-text: #FFFFFF;
+            --badge-alt-bg: #06130e;
+            --badge-alt-border: rgba(251, 191, 36, 0.55);
+            --badge-alt-text: #FDE68A;
+            --price-box-bg: linear-gradient(180deg, #06120d 0%, #091a13 100%);
+            --price-box-border: rgba(251, 191, 36, 0.35);
+            --price-accent: #FBBF24;
+            --dot-1: rgba(255, 255, 255, 0.05);
+            --dot-2: rgba(251, 191, 36, 0.04);
+            --ribbon-bg: repeating-linear-gradient(
+                -45deg,
+                #DC2626,
+                #DC2626 12px,
+                #F8FAFC 12px,
+                #F8FAFC 18px,
+                #15803D 18px,
+                #15803D 30px,
+                #F59E0B 30px,
+                #F59E0B 36px
+            );
+        }
+
+        /* 1. Standard MacDonald Industrial Colorway (Slate-Navy + Safety Orange) */
+        [data-theme="industrial"] {
+            --bg-950: #0a0e14;
+            --bg-900: #0f1620;
+            --bg-850: #172130;
+            --bg-800: #1f2d40;
+            --bg-700: #31445e;
+            --accent-primary: #F37E1C;
+            --accent-primary-dark: #C2590A;
+            --accent-secondary: #FBBF24;
+            --accent-tertiary: #38BDF8;
+            --card-surface: linear-gradient(180deg, #192434 0%, #111924 100%);
+            --card-border: rgba(148, 163, 184, 0.24);
+            --badge-primary-bg: #EA580C;
+            --badge-primary-border: rgba(254, 215, 170, 0.5);
+            --badge-primary-text: #FFFFFF;
+            --badge-alt-bg: #0b1119;
+            --badge-alt-border: rgba(243, 126, 28, 0.55);
+            --badge-alt-text: #FDBA74;
+            --price-box-bg: linear-gradient(180deg, #0b1017 0%, #111924 100%);
+            --price-box-border: rgba(243, 126, 28, 0.42);
+            --price-accent: #F37E1C;
+            --dot-1: rgba(255, 255, 255, 0.04);
+            --dot-2: rgba(243, 126, 28, 0.05);
+            --ribbon-bg: repeating-linear-gradient(
+                -45deg,
+                #F37E1C,
+                #F37E1C 14px,
+                #1E293B 14px,
+                #1E293B 24px,
+                #FBBF24 24px,
+                #FBBF24 30px,
+                #1E293B 30px,
+                #1E293B 40px
+            );
+        }
+
+        /* 2. Spring 50th Anniversary Theme (1976 - 2026) */
+        [data-theme="spring50"] {
+            --bg-950: #07120e;
+            --bg-900: #0c1f19;
+            --bg-850: #143027;
+            --bg-800: #1c4236;
+            --bg-700: #2b5e4e;
+            --accent-primary: #D97706;
+            --accent-primary-dark: #B45309;
+            --accent-secondary: #FDE047;
+            --accent-tertiary: #34D399;
+            --card-surface: linear-gradient(180deg, #16362c 0%, #0f241d 100%);
+            --card-border: rgba(253, 224, 71, 0.25);
+            --badge-primary-bg: #B45309;
+            --badge-primary-border: rgba(254, 240, 138, 0.55);
+            --badge-primary-text: #FEF9C3;
+            --badge-alt-bg: #081510;
+            --badge-alt-border: rgba(52, 211, 153, 0.45);
+            --badge-alt-text: #A7F3D0;
+            --price-box-bg: linear-gradient(180deg, #081510 0%, #0f241d 100%);
+            --price-box-border: rgba(253, 224, 71, 0.42);
+            --price-accent: #FDE047;
+            --dot-1: rgba(253, 224, 71, 0.06);
+            --dot-2: rgba(52, 211, 153, 0.05);
+            --ribbon-bg: repeating-linear-gradient(
+                -45deg,
+                #F59E0B,
+                #F59E0B 14px,
+                #FDE047 14px,
+                #FDE047 22px,
+                #10B981 22px,
+                #10B981 34px,
+                #FFFFFF 34px,
+                #FFFFFF 38px
+            );
+        }
+
+        /* 3. Summer Theme (Deep Coastal Navy + Crisp Sky & Sun Gold) */
+        [data-theme="summer"] {
+            --bg-950: #07111b;
+            --bg-900: #0c1d2e;
+            --bg-850: #132c45;
+            --bg-800: #1b3c5c;
+            --bg-700: #29537d;
+            --accent-primary: #0284C7;
+            --accent-primary-dark: #0369A1;
+            --accent-secondary: #FACC15;
+            --accent-tertiary: #38BDF8;
+            --card-surface: linear-gradient(180deg, #15314d 0%, #0e2136 100%);
+            --card-border: rgba(56, 189, 248, 0.26);
+            --badge-primary-bg: #0369A1;
+            --badge-primary-border: rgba(186, 230, 253, 0.5);
+            --badge-primary-text: #FFFFFF;
+            --badge-alt-bg: #07131f;
+            --badge-alt-border: rgba(250, 204, 21, 0.5);
+            --badge-alt-text: #FEF08A;
+            --price-box-bg: linear-gradient(180deg, #07131f 0%, #0e2136 100%);
+            --price-box-border: rgba(56, 189, 248, 0.4);
+            --price-accent: #FACC15;
+            --dot-1: rgba(56, 189, 248, 0.05);
+            --dot-2: rgba(250, 204, 21, 0.04);
+            --ribbon-bg: repeating-linear-gradient(
+                -45deg,
+                #0284C7,
+                #0284C7 14px,
+                #FACC15 14px,
+                #FACC15 24px,
+                #F97316 24px,
+                #F97316 36px,
+                #38BDF8 36px,
+                #38BDF8 44px
+            );
+        }
+
+        /* 4. Fall Theme (Rich Walnut-Charcoal + Warm Copper & Harvest Gold) */
+        [data-theme="fall"] {
+            --bg-950: #120c08;
+            --bg-900: #1d140e;
+            --bg-850: #2a1d14;
+            --bg-800: #38271b;
+            --bg-700: #523928;
+            --accent-primary: #C2410C;
+            --accent-primary-dark: #9A3412;
+            --accent-secondary: #FBBF24;
+            --accent-tertiary: #EA580C;
+            --card-surface: linear-gradient(180deg, #2e2016 0%, #20160f 100%);
+            --card-border: rgba(251, 191, 36, 0.24);
+            --badge-primary-bg: #9A3412;
+            --badge-primary-border: rgba(253, 186, 116, 0.45);
+            --badge-primary-text: #FFF7ED;
+            --badge-alt-bg: #140d09;
+            --badge-alt-border: rgba(251, 191, 36, 0.5);
+            --badge-alt-text: #FDE68A;
+            --price-box-bg: linear-gradient(180deg, #140d09 0%, #20160f 100%);
+            --price-box-border: rgba(251, 191, 36, 0.38);
+            --price-accent: #FBBF24;
+            --dot-1: rgba(251, 191, 36, 0.05);
+            --dot-2: rgba(234, 88, 12, 0.04);
+            --ribbon-bg: repeating-linear-gradient(
+                -45deg,
+                #B45309,
+                #B45309 14px,
+                #D97706 14px,
+                #D97706 24px,
+                #991B1B 24px,
+                #991B1B 36px,
+                #F59E0B 36px,
+                #F59E0B 44px
+            );
+        }
+
+        /* Elevated Directory Card & Price Box Styling */
+        .directory-card {
+            background: var(--card-surface);
+            border: 1px solid var(--card-border);
+        }
+        .directory-card:hover {
+            border-color: var(--accent-secondary);
+            filter: brightness(1.08);
+        }
+        .aisle-badge-primary {
+            background-color: var(--badge-primary-bg);
+            border-color: var(--badge-primary-border);
+            color: var(--badge-primary-text);
+        }
+        .aisle-badge-alt {
+            background-color: var(--badge-alt-bg);
+            border-color: var(--badge-alt-border);
+            color: var(--badge-alt-text);
+        }
+        .deal-price-box {
+            background: var(--price-box-bg);
+            border: 1px solid var(--price-box-border);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 8px 20px rgba(0, 0, 0, 0.35);
+        }
+        .deal-price-currency {
+            color: var(--price-accent);
+        }
+
+        /* Festive subtle backdrop */
+        .bg-holiday-grid {
+            background-image:
+                radial-gradient(var(--dot-1) 1px, transparent 1px),
+                radial-gradient(var(--dot-2) 1px, transparent 1px);
+            background-size: 28px 28px;
+            background-position: 0 0, 14px 14px;
+        }
+        /* Seasonal architectural top border */
+        .holiday-ribbon {
+            background: var(--ribbon-bg);
+        }
+        /* Strict 9:16 Vertical Portrait Screen Frame */
+        .vertical-screen {
+            aspect-ratio: 9 / 16;
+            height: min(calc(100vh - 5.25rem), 1120px);
+            width: auto;
+            max-width: 100%;
+        }
+        @media (max-width: 1024px) {
+            .vertical-screen {
+                height: auto;
+                min-height: 760px;
+                width: 100%;
+                max-width: 480px;
+            }
+        }
+        body.kiosk-fullscreen .vertical-screen {
+            height: 100vh;
+            max-height: 100vh;
+            border-radius: 0;
+            border-width: 0;
+        }
+        body.kiosk-fullscreen #control-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            opacity: 0;
+            transform: translateY(-100%);
+            pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+        body.kiosk-fullscreen #control-bar.bar-visible,
+        body.kiosk-fullscreen #control-bar:focus-within {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+        body.kiosk-fullscreen #signage-viewport {
+            padding: 0;
+            height: 100vh;
+        }
+        /* Smooth slide transition for featured deals */
+        @keyframes slideFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(14px) scale(0.99);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        .animate-deal-enter {
+            animation: slideFadeIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        /* Ambient seasonal particle animations inside screens */
+        @keyframes snowfall {
+            0% {
+                transform: translateY(-14px) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.72;
+            }
+            85% {
+                opacity: 0.72;
+            }
+            100% {
+                transform: translateY(1060px) translateX(22px) rotate(180deg);
+                opacity: 0;
+            }
+        }
+        @keyframes leafDrift {
+            0% {
+                transform: translateY(-16px) translateX(-12px) rotate(0deg);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.8;
+            }
+            50% {
+                transform: translateY(520px) translateX(26px) rotate(190deg);
+            }
+            85% {
+                opacity: 0.75;
+            }
+            100% {
+                transform: translateY(1060px) translateX(-14px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        @keyframes goldShimmer {
+            0%, 100% {
+                transform: translateY(0) scale(0.85);
+                opacity: 0.15;
+            }
+            50% {
+                transform: translateY(-18px) scale(1.25);
+                opacity: 0.85;
+            }
+        }
+        .snowflake {
+            position: absolute;
+            top: -12px;
+            border-radius: 9999px;
+            background: rgba(255, 255, 255, 0.78);
+            pointer-events: none;
+            animation: snowfall linear infinite;
+        }
+        .autumn-leaf {
+            position: absolute;
+            top: -16px;
+            border-radius: 70% 0 70% 0;
+            pointer-events: none;
+            animation: leafDrift ease-in-out infinite;
+        }
+        .anniversary-sparkle {
+            position: absolute;
+            border-radius: 9999px;
+            background: radial-gradient(circle, #FEF08A 0%, #F59E0B 65%, transparent 100%);
+            pointer-events: none;
+            animation: goldShimmer ease-in-out infinite;
+        }
+        .summer-sunray {
+            position: absolute;
+            top: -10%;
+            left: -15%;
+            width: 130%;
+            height: 45%;
+            background: radial-gradient(ellipse at 50% 0%, rgba(250, 204, 21, 0.16) 0%, rgba(56, 189, 248, 0.06) 45%, transparent 75%);
+            pointer-events: none;
+        }
+        /* Custom sleek scrollbars */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-900);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--bg-700);
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-secondary);
+        }
+    </style>
+</head>
+<body data-theme="holiday" class="bg-holiday-950 text-slate-50 min-h-screen flex flex-col selection:bg-amber-500 selection:text-black overflow-x-hidden transition-colors duration-300">
+
+    <!-- TOP CONTROL BAR (Outside 9:16 Signage Frames) -->
+    <header id="control-bar" class="bg-holiday-900 border-b border-holiday-700 px-4 py-2 flex flex-wrap items-center justify-between gap-3 z-40 shadow-lg">
+        <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-lg bg-holiday-950 border border-holiday-700 flex items-center justify-center p-1.5">
+                <!-- MacDonald Screw-Threaded "M" Vector Logo -->
+                <svg class="w-full h-full" viewBox="0 0 100 100" fill="#F37E1C" aria-label="MacDonald Industrial Supply Logo">
+                    <path d="M 7 0 L 29 0 L 52 44 L 75 0 L 97 0 L 97 86 L 75 86 L 75 36 L 52 70 L 31 36 L 31 44 L 37 49 L 31 54 L 31 59 L 37 64 L 31 69 L 31 75 L 37 80 L 31 85 L 18 100 L 6 86 L 2 83 L 14 78 L 7 74 L 7 70 L 2 67 L 15 62 L 7 58 L 7 54 L 2 51 L 24 41 L 7 42 L 7 38 L 2 35 L 24 25 L 7 26 L 7 22 L 2 19 L 7 16 Z"/>
+                </svg>
+            </div>
+            <div>
+                <div class="flex items-center gap-2">
+                    <span class="font-display font-bold tracking-wider text-base uppercase text-white">MacDonald Signage</span>
+                    <span id="header-theme-badge" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-holiday-crimson/20 text-amber-300 border border-holiday-gold/40">
+                        <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+                        <span id="header-theme-badge-text">SNOW / HOLIDAY</span>
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- View Mode Switcher -->
+        <div class="flex items-center bg-holiday-950 p-1 rounded-xl border border-holiday-800">
+            <button onclick="setViewMode('dual')" id="btn-mode-dual" class="view-mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 bg-holiday-crimson text-white shadow">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><rect x="4" y="2" width="6.5" height="20" rx="1.2"/><rect x="13.5" y="2" width="6.5" height="20" rx="1.2"/></svg>
+                <span>Dual Vertical</span>
+            </button>
+            <button onclick="setViewMode('screen1')" id="btn-mode-screen1" class="view-mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 text-slate-300 hover:text-white">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="1.5"/></svg>
+                <span>Directory Only</span>
+            </button>
+            <button onclick="setViewMode('screen2')" id="btn-mode-screen2" class="view-mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 text-slate-300 hover:text-white">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="1.5"/></svg>
+                <span>Deals Only</span>
+            </button>
+        </div>
+
+        <!-- Right Controls: Seasonal Theme Selector, Edit Drawer & Fullscreen -->
+        <div class="flex items-center gap-2">
+            <div class="flex items-center gap-1.5 bg-holiday-950 border border-holiday-700 rounded-xl px-2.5 py-1">
+                <svg class="w-3.5 h-3.5 text-amber-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/></svg>
+                <select id="theme-selector" onchange="setSeasonTheme(this.value)" aria-label="Seasonal Theme" class="bg-transparent text-xs font-semibold text-slate-100 focus:outline-none cursor-pointer pr-1">
+                    <option value="industrial" class="bg-slate-900 text-white">Standard MacDonald Industrial</option>
+                    <option value="spring50" class="bg-slate-900 text-white">Spring 50th Anniversary</option>
+                    <option value="summer" class="bg-slate-900 text-white">Summer Theme</option>
+                    <option value="fall" class="bg-slate-900 text-white">Fall Theme</option>
+                    <option value="holiday" selected class="bg-slate-900 text-white">Snow / Holiday Theme</option>
+                </select>
+            </div>
+            <button onclick="toggleAdminDrawer()" class="px-3.5 py-1.5 rounded-xl bg-holiday-800 hover:bg-holiday-700 border border-holiday-700 text-slate-100 text-xs font-semibold transition flex items-center gap-2">
+                <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                <span>Manage Signage</span>
+            </button>
+            <button onclick="toggleBrowserFullscreen()" title="Fullscreen Kiosk Mode" class="p-2 rounded-xl bg-holiday-800 hover:bg-holiday-700 border border-holiday-700 text-slate-200 transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- MAIN SIGNAGE VIEWPORT -->
+    <main id="signage-viewport" class="flex-1 p-4 sm:p-5 flex flex-col lg:flex-row gap-6 lg:gap-8 items-center justify-center bg-holiday-950 bg-holiday-grid">
+
+        <!-- ========================================================= -->
+        <!-- SCREEN 1: INDEPENDENT STORE DIRECTORY (9:16 PORTRAIT)     -->
+        <!-- ========================================================= -->
+        <section id="screen-1" class="vertical-screen bg-gradient-to-b from-holiday-900 via-holiday-900 to-holiday-950 rounded-3xl border border-holiday-700 shadow-2xl flex flex-col overflow-hidden relative transition-all duration-300">
+            <!-- Seasonal Ambient Layer -->
+            <div id="ambient-layer-1" class="absolute inset-0 pointer-events-none overflow-hidden z-10"></div>
+
+            <!-- Seasonal Top Architectural Rule -->
+            <div class="h-2 w-full holiday-ribbon shrink-0"></div>
+
+            <!-- Compact Seasonal Welcome Header with MacDonald Logo -->
+            <div class="px-6 pt-3 pb-2.5 text-center border-b border-holiday-800 shrink-0 relative">
+                <!-- Corner Ornaments (Holiday Holly / 50th Anniversary Crest) -->
+                <div id="corner-ornament-left" class="w-8 h-8 absolute top-2.5 left-4 pointer-events-none"></div>
+                <div id="corner-ornament-right" class="w-8 h-8 absolute top-2.5 right-4 pointer-events-none"></div>
+
+                <div class="flex items-center justify-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-holiday-950/90 border border-amber-500/40 p-1.5 flex items-center justify-center shadow-inner shrink-0">
+                        <svg class="w-full h-full" viewBox="0 0 100 100" fill="#F37E1C" aria-label="MacDonald Industrial Supply Logo">
+                            <path d="M 7 0 L 29 0 L 52 44 L 75 0 L 97 0 L 97 86 L 75 86 L 75 36 L 52 70 L 31 36 L 31 44 L 37 49 L 31 54 L 31 59 L 37 64 L 31 69 L 31 75 L 37 80 L 31 85 L 18 100 L 6 86 L 2 83 L 14 78 L 7 74 L 7 70 L 2 67 L 15 62 L 7 58 L 7 54 L 2 51 L 24 41 L 7 42 L 7 38 L 2 35 L 24 25 L 7 26 L 7 22 L 2 19 L 7 16 Z"/>
+                        </svg>
+                    </div>
+                    <div class="inline-flex items-center gap-1.5 text-amber-400 font-mono text-[13px] sm:text-sm font-bold tracking-[0.2em] uppercase">
+                        <span class="w-3.5 h-px bg-holiday-crimson/80"></span>
+                        <span id="display-season-eyebrow">SEASON’S GREETINGS</span>
+                        <span class="w-3.5 h-px bg-holiday-crimson/80"></span>
+                    </div>
+                </div>
+                <h1 id="display-store-name" class="font-display font-extrabold text-[28px] sm:text-[33px] tracking-tight text-white uppercase leading-none mt-1">
+                    MACDONALD INDUSTRIAL SUPPLY
+                </h1>
+            </div>
+
+            <!-- Visual-Only 2-Column x 6-Row Directory Grid (Top-to-Bottom Columns) -->
+            <div id="categories-grid" class="flex-1 p-3.5 sm:p-4 grid grid-cols-2 grid-rows-6 grid-flow-col gap-2.5 sm:gap-3 overflow-hidden relative z-0">
+                <!-- Populated dynamically via JS -->
+            </div>
+
+            <!-- Minimal Footer -->
+            <div class="px-6 py-3 bg-holiday-950/80 border-t border-holiday-800 text-center shrink-0">
+                <p id="display-footer-note" class="text-xs sm:text-sm font-medium text-slate-200 tracking-wide">
+                    Happy Holidays! Need help finding a gift or part?<br><span class="text-amber-400 font-semibold">Ask any associate</span>
+                </p>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SCREEN 2: INDEPENDENT FEATURED SALES DISPLAY (9:16)       -->
+        <!-- ========================================================= -->
+        <section id="screen-2" class="vertical-screen group bg-gradient-to-b from-holiday-900 via-holiday-900 to-holiday-950 rounded-3xl border border-holiday-700 shadow-2xl flex flex-col overflow-hidden relative transition-all duration-300">
+            <!-- Seasonal Ambient Layer -->
+            <div id="ambient-layer-2" class="absolute inset-0 pointer-events-none overflow-hidden z-10"></div>
+
+            <!-- Seasonal Top Architectural Rule -->
+            <div class="h-2 w-full holiday-ribbon shrink-0"></div>
+
+            <!-- Uncluttered Header with Brand Mark -->
+            <div class="px-7 pt-6 pb-5 border-b border-holiday-800 flex items-center justify-between gap-4 shrink-0">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 shrink-0">
+                        <svg class="w-full h-full" viewBox="0 0 100 100" fill="#F37E1C" aria-label="MacDonald Logo">
+                            <path d="M 7 0 L 29 0 L 52 44 L 75 0 L 97 0 L 97 86 L 75 86 L 75 36 L 52 70 L 31 36 L 31 44 L 37 49 L 31 54 L 31 59 L 37 64 L 31 69 L 31 75 L 37 80 L 31 85 L 18 100 L 6 86 L 2 83 L 14 78 L 7 74 L 7 70 L 2 67 L 15 62 L 7 58 L 7 54 L 2 51 L 24 41 L 7 42 L 7 38 L 2 35 L 24 25 L 7 26 L 7 22 L 2 19 L 7 16 Z"/>
+                        </svg>
+                    </div>
+                    <h2 id="display-promo-heading" class="font-display font-extrabold text-3xl sm:text-[34px] tracking-tight text-white uppercase leading-none">
+                        HOLIDAY WORKSHOP DEALS
+                    </h2>
+                </div>
+                <span id="deal-counter" class="px-3 py-1 rounded-full bg-holiday-crimson/20 border border-holiday-crimson/40 font-mono text-xs font-bold text-amber-300 shrink-0">
+                    1 / 13
+                </span>
+            </div>
+
+            <!-- Bold Vertical Featured Deal Stage -->
+            <div id="featured-deal-stage" class="flex-1 px-7 py-7 flex flex-col justify-between overflow-hidden relative z-0">
+                <!-- Populated dynamically via JS -->
+            </div>
+
+            <!-- Subtle Hover Playback Controls for Testing -->
+            <div id="deal-playback-controls" class="absolute bottom-4 right-4 flex items-center gap-1 bg-holiday-950/90 backdrop-blur border border-holiday-700 p-1 rounded-xl opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity duration-200 z-20">
+                <button onclick="prevDeal()" title="Previous Deal" class="p-1.5 rounded-lg hover:bg-holiday-800 text-slate-300 hover:text-white transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                </button>
+                <button onclick="toggleAutoplay()" id="btn-autoplay" title="Pause / Resume" class="p-1.5 rounded-lg hover:bg-holiday-800 text-amber-400 transition">
+                    <svg id="icon-pause" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M6 4h4v16H6V4zm8 0h4v16h-4V4z"/></svg>
+                    <svg id="icon-play" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                </button>
+                <button onclick="nextDeal()" title="Next Deal" class="p-1.5 rounded-lg hover:bg-holiday-800 text-slate-300 hover:text-white transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                </button>
+            </div>
+
+            <!-- Sleek Bottom Edge Progress Bar -->
+            <div class="w-full h-1.5 bg-holiday-950 shrink-0">
+                <div id="deal-progress-bar" class="h-full bg-holiday-crimson transition-all duration-100 ease-linear" style="width: 0%;"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ========================================================= -->
+    <!-- STORE OWNER ADMIN / PREVIEW DRAWER (SLIDE-OVER)           -->
+    <!-- ========================================================= -->
+    <div id="admin-backdrop" onclick="toggleAdminDrawer()" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden transition-opacity"></div>
+    <aside id="admin-drawer" class="fixed top-0 right-0 h-full w-full max-w-xl bg-holiday-900 border-l border-holiday-700 z-50 transform translate-x-full transition-transform duration-300 flex flex-col shadow-2xl">
+        <!-- Drawer Header -->
+        <div class="px-6 py-4 bg-holiday-850 border-b border-holiday-700 flex items-center justify-between">
+            <div>
+                <h3 class="font-display font-bold text-2xl uppercase tracking-wide text-white">Featured Deals Manager</h3>
+                <p class="text-xs text-slate-300">Manage Screen 2 rotation items, bulk imports, and slide timing.</p>
+            </div>
+            <button onclick="toggleAdminDrawer()" class="p-2 rounded-xl bg-holiday-800 hover:bg-holiday-700 text-slate-300 hover:text-white transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+        </div>
+
+        <!-- Drawer Content Body -->
+        <div class="flex-1 overflow-y-auto p-6 space-y-6">
+
+            <!-- FEATURED DEALS EDITOR (SCREEN 2) -->
+            <div id="admin-tab-deals" class="space-y-6">
+                <!-- Screen 2 Display Mode: Live Slideshow vs Upcoming Sales Override -->
+                <div class="bg-holiday-850 p-4 rounded-xl border border-amber-500/50 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <h4 class="font-display font-bold uppercase text-base text-amber-400 tracking-wide">Screen 2 Mode: Upcoming Sales Override</h4>
+                            <p class="text-[11px] text-slate-300">Show a large announcement poster instead of the rotating deals slideshow.</p>
+                        </div>
+                        <button type="button" id="btn-upcoming-toggle" onclick="toggleUpcomingSalesMode()" class="px-3 py-1.5 rounded-lg bg-holiday-950 hover:bg-amber-500 hover:text-holiday-950 border border-amber-500/60 text-xs font-bold text-amber-300 transition shrink-0">
+                            Mode: Live Slideshow
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 gap-2.5 pt-2 border-t border-holiday-700/80">
+                        <div>
+                            <label class="block text-xs text-slate-300 mb-1">Upcoming Heading</label>
+                            <input type="text" id="upcoming-heading-input" oninput="updateUpcomingSales()" placeholder="e.g. BIG SALE STARTS NEXT WEEK!" class="w-full px-3 py-2 rounded-lg bg-holiday-950 border border-holiday-700 text-sm font-bold text-white focus:outline-none focus:border-amber-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-slate-300 mb-1">Upcoming Subheading</label>
+                            <input type="text" id="upcoming-subheading-input" oninput="updateUpcomingSales()" placeholder="e.g. Huge savings on power tools, hardware & shop gear starting Monday." class="w-full px-3 py-2 rounded-lg bg-holiday-950 border border-holiday-700 text-sm text-white focus:outline-none focus:border-amber-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-slate-300 mb-1">Custom Banner Image URL (Optional — blank uses MacDonald "M" logo)</label>
+                            <input type="url" id="upcoming-image-input" oninput="updateUpcomingSales()" placeholder="https://yourwebsite.com/images/upcoming-sale.jpg" class="w-full px-3 py-2 rounded-lg bg-holiday-950 border border-holiday-700 text-sm text-white focus:outline-none focus:border-amber-500">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide Rotation Speed Control -->
+                <div class="bg-holiday-850 px-4 py-3 rounded-xl border border-holiday-700 flex items-center justify-between gap-4">
+                    <label for="setting-interval" class="text-xs font-semibold text-slate-200 whitespace-nowrap">
+                        Slide Rotation Speed: <span id="interval-val" class="text-amber-400 font-mono font-bold">7s</span>
+                    </label>
+                    <input type="range" id="setting-interval" min="3" max="20" value="7" oninput="updateSlideInterval(this.value)" class="w-44 accent-amber-500">
+                </div>
+
+                <!-- Bulk Import Spreadsheet / Paste List Card -->
+                <div class="bg-holiday-850 p-4 rounded-xl border border-emerald-500/40 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <h4 class="font-display font-bold uppercase text-base text-emerald-400 tracking-wide">Bulk Import Spreadsheet / Paste List</h4>
+                            <p class="text-[11px] text-slate-300">Upload a CSV/TSV file or paste rows directly from Excel or Google Sheets.</p>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" onclick="downloadSampleCsv()" class="px-2.5 py-1.5 rounded-lg bg-holiday-950 hover:bg-holiday-800 border border-holiday-700 text-[11px] font-semibold text-amber-300 transition" title="Download a ready-to-fill CSV template">
+                                Sample CSV
+                            </button>
+                            <label class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold cursor-pointer transition shadow">
+                                Upload CSV / TSV
+                                <input type="file" id="bulk-file-input" accept=".csv,.tsv,.txt" onchange="handleSpreadsheetUpload(event)" class="hidden">
+                            </label>
+                        </div>
+                    </div>
+
+                    <div>
+                        <textarea id="bulk-paste-input" rows="4" oninput="previewBulkPaste()" placeholder="Paste spreadsheet rows here (Tab or Comma separated):&#10;Product Title | Brand | SKU | Sale Price | Regular Price | Badge | Valid Dates | Image URL | Description&#10;14&quot; Evolution Chop Saw | EVOLUTION | EVOS14MCS | 1250.00 | 1349.99 | SAVE $99.99 | Valid 11/27 - 11/30 | https://... | Includes blade & stand" class="w-full px-3 py-2 rounded-lg bg-holiday-950 border border-holiday-700 text-xs font-mono text-slate-200 placeholder:text-slate-500 focus:outline-none focus:border-emerald-400"></textarea>
+                    </div>
+
+                    <div id="bulk-preview-bar" class="hidden flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-holiday-700/80">
+                        <span id="bulk-preview-count" class="text-xs font-mono font-bold text-emerald-300">0 items ready</span>
+                        <div class="flex items-center gap-2">
+                            <button type="button" onclick="applyBulkDeals('append')" class="px-3 py-1.5 rounded-lg bg-holiday-800 hover:bg-holiday-700 border border-holiday-600 text-xs font-semibold text-white transition">
+                                + Append to List
+                            </button>
+                            <button type="button" onclick="applyBulkDeals('replace')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-bold text-white transition shadow">
+                                Replace All Deals
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Add New Deal Card -->
+                <form id="add-deal-form" onsubmit="handleAddDeal(event)" class="bg-holiday-850 p-4 rounded-xl border border-holiday-700 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h4 class="font-display font-bold uppercase text-base text-amber-400 tracking-wide">+ Add Single Sale Item</h4>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="sm:col-span-2">
+                            <label class="block text-xs text-slate-300 mb-1">Product Title</label>
+                            <input type="text" id="new-deal-title" required placeholder="e.g. 14&quot; Steel Cutting Evolution Chop Saw" class="w-full px-3 py-2 rounded-lg bg-holiday-950 border border-holiday-700 text-sm text-white focus:outline-none focus:border-amber-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-slate-300 mb-1">Brand</label>
+                            <input type="text" id="new-deal-brand" required placeholder="e.g. EVOLUTION" class="w-full px-3 py-2 rounded-lg bg-holiday-950 border border-holiday-700 text-sm uppercase text-white focus:outline-none focus:border-amber-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-slate-300 mb-1">SKU</label>
+                            <input type="text" id="new-deal-sku" placeholder="e.g. EVOS14MCS+EVO1330001" class="w-full px-3 py-2 rounded-lg bg-holiday-950 border border-holiday-700 text-sm font-mono uppercase text-white focus:outline-none focus:border-amber-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-slate-300 mb-1">Sale Price ($)</label>
+                            <input type="text" id="new-deal-sale" required placeholder="1,250.00" class="w-full px-3 py-2 rounded-lg bg-holiday-950 border border-holiday-700 text-sm font-mono text-white focus:outline-none focus:border-amber-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-slate-300 mb-1">Regular Price ($)</label>
+                            <input type="text" id="new-deal-orig" placeholder="1,349.99 (Optional)" class="w-full px-3 py-2 rounded-lg bg-holiday-950 border border-holiday-700 text-sm font-mono text-white focus:outline-none focus:border-amber-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-slate-300 mb-1">Promo Badge</label>
+                            <input type="text" id="new-deal-badge" required placeholder="SAVE $99.99" class="w-full px-3 py-2 rounded-lg bg-holiday-950 border border-holiday-700 text-sm font-mono uppercase text-white focus:outline-none focus:border-amber-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-slate-300 mb-1">Sale Valid Date Range (Optional)</label>
+                            <input type="text" id="new-deal-dates" placeholder="e.g. Valid 11/27 - 11/30" class="w-full px-3 py-2 rounded-lg bg-holiday-950 border border-holiday-700 text-sm text-white focus:outline-none focus:border-amber-500">
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="block text-xs text-slate-300 mb-1">Product Image URL (Optional — blank uses MacDonald "M" logo)</label>
+                            <input type="url" id="new-deal-image" placeholder="https://yourwebsite.com/images/product.jpg" class="w-full px-3 py-2 rounded-lg bg-holiday-950 border border-holiday-700 text-sm text-white focus:outline-none focus:border-amber-500">
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="block text-xs text-slate-300 mb-1">Description</label>
+                            <input type="text" id="new-deal-desc" placeholder="Brief 1-line product summary" class="w-full px-3 py-2 rounded-lg bg-holiday-950 border border-holiday-700 text-sm text-white focus:outline-none focus:border-amber-500">
+                        </div>
+                    </div>
+                    <button type="submit" class="w-full py-2.5 rounded-xl bg-holiday-crimson hover:opacity-90 text-white font-bold text-sm transition shadow">
+                        Add Item to Rotation
+                    </button>
+                </form>
+
+                <!-- Active Deals List -->
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h4 class="font-display font-bold uppercase text-sm text-slate-300 tracking-wider">Active Items in Rotation</h4>
+                        <button type="button" onclick="resetToDefaults()" class="text-xs font-semibold text-slate-400 hover:text-amber-300 transition">
+                            Reset Defaults
+                        </button>
+                    </div>
+                    <div id="admin-deals-list" class="space-y-3">
+                        <!-- Populated via JS -->
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </aside>
+
+    <!-- Toast Notification Banner -->
+    <div id="toast-msg" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-holiday-800 border border-amber-500/60 text-white px-4 py-2.5 rounded-xl shadow-2xl text-sm font-medium flex items-center gap-2 opacity-0 pointer-events-none transition-opacity duration-300 z-50">
+        <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+        <span id="toast-text">Updated signage display</span>
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. MULTI-COLOR WHITE-OUTLINED VECTOR ART
+        // ==========================================
+        const CATEGORY_ART = {
+            drill: {
+                label: "Power Drill (Cordless Drill)",
+                svg: `<svg class="w-full h-full" viewBox="0 0 96 96" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <!-- Steel Drill Bit -->
+                    <path d="M74 30h16l2 2-2 2H74" fill="#CBD5E1" stroke="#FFFFFF" stroke-width="2.2"/>
+                    <path d="M79 29.5l-2 5M84 29.5l-2 5M89 29.5l-2 5" stroke="#475569" stroke-width="2"/>
+                    <!-- Black Keyless Chuck -->
+                    <rect x="64" y="25" width="10" height="14" rx="2" fill="#1E293B" stroke="#FFFFFF" stroke-width="2.4"/>
+                    <line x1="68" y1="25" x2="68" y2="39" stroke="#94A3B8" stroke-width="2"/>
+                    <!-- Amber/Yellow Motor Housing -->
+                    <path d="M18 22h42a4 4 0 014 4v14a4 4 0 01-4 4H22a6 6 0 01-6-6V26a4 4 0 012-4z" fill="#F59E0B" stroke="#FFFFFF" stroke-width="2.6"/>
+                    <!-- Dark Motor Vents -->
+                    <line x1="25" y1="28" x2="25" y2="38" stroke="#1E293B" stroke-width="2.5"/>
+                    <line x1="31" y1="28" x2="31" y2="38" stroke="#1E293B" stroke-width="2.5"/>
+                    <line x1="37" y1="28" x2="37" y2="38" stroke="#1E293B" stroke-width="2.5"/>
+                    <!-- Red Trigger -->
+                    <path d="M51 44v6c0 2-1.5 3.5-3.5 3.5H45" stroke="#EF4444" stroke-width="3.2"/>
+                    <!-- Overmolded Grip Handle -->
+                    <path d="M31 44l-5 24h14l5-24" fill="#334155" stroke="#FFFFFF" stroke-width="2.6"/>
+                    <!-- Battery Pack -->
+                    <rect x="19" y="68" width="26" height="11" rx="3" fill="#1E293B" stroke="#FFFFFF" stroke-width="2.6"/>
+                    <rect x="23" y="71" width="10" height="3" rx="1" fill="#F59E0B"/>
+                </svg>`
+            },
+            combwrench: {
+                label: "Combination Wrench (Hand Tools)",
+                svg: `<svg class="w-full h-full" viewBox="0 0 96 96" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <g transform="rotate(-42 48 48)">
+                        <!-- Larger Chrome Steel Combination Wrench with Crisp Hexagonal Box End -->
+                        <path d="M 3 40 L 18 40 L 22 44 L 22 52 L 18 56 L 3 56 C 6 65 16 68 25 63 C 29 61 31 55 35 55 L 68 55 L 75 61 L 87 61 L 93 48 L 87 35 L 75 35 L 68 41 L 35 41 C 31 41 29 35 25 33 C 16 28 6 31 3 40 Z" fill="#CBD5E1" stroke="#FFFFFF" stroke-width="2.6"/>
+                        <!-- Recessed Center Beam -->
+                        <line x1="36" y1="48" x2="66" y2="48" stroke="#64748B" stroke-width="3.2"/>
+                        <!-- Pronounced Hexagonal Box-End Opening -->
+                        <polygon points="81,41.5 87,44.8 87,51.2 81,54.5 75,51.2 75,44.8" fill="#10271e" stroke="#FFFFFF" stroke-width="2.2"/>
+                    </g>
+                </svg>`
+            },
+            pliers: {
+                label: "Lineman's Pliers (Hand Tools)",
+                svg: `<svg class="w-full h-full" viewBox="0 0 96 96" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <!-- Polished Steel Jaws with White Outline -->
+                    <path d="M 44 10 L 47 10 L 47 34 L 39 34 C 38 24 40 16 44 10 Z" fill="#E2E8F0" stroke="#FFFFFF" stroke-width="2.2"/>
+                    <path d="M 52 10 L 49 10 L 49 34 L 57 34 C 58 24 56 16 52 10 Z" fill="#E2E8F0" stroke="#FFFFFF" stroke-width="2.2"/>
+                    <!-- Inner Cutter Window -->
+                    <rect x="44.5" y="19" width="7" height="10" rx="1.5" fill="#10271e" stroke="#64748B" stroke-width="1.6"/>
+                    <!-- Gunmetal Pivot Joint -->
+                    <path d="M 38 34 L 58 34 L 56 46 L 40 46 Z" fill="#94A3B8" stroke="#FFFFFF" stroke-width="2.2"/>
+                    <circle cx="48" cy="40" r="3" fill="#1E293B" stroke="#FFFFFF" stroke-width="1.6"/>
+                    <!-- Left Blue Dipped Grip Handle -->
+                    <path d="M 42 46 L 39 51 L 34 51 C 32 51 32 55 35 55 C 32 65 32 76 34 86 C 35 89 39 89 40 86 C 39 76 39 65 42 54 L 46 46 Z" fill="#2563EB" stroke="#FFFFFF" stroke-width="2.2"/>
+                    <!-- Right Blue Dipped Grip Handle -->
+                    <path d="M 54 46 L 57 51 L 62 51 C 64 51 64 55 61 55 C 64 65 64 76 62 86 C 61 89 57 89 56 86 C 57 76 57 65 54 54 L 50 46 Z" fill="#2563EB" stroke="#FFFFFF" stroke-width="2.2"/>
+                </svg>`
+            },
+            handtools: {
+                label: "Wrench & Hammer (Hand Tools)",
+                svg: `<svg class="w-full h-full" viewBox="0 0 96 96" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <!-- Chrome Open-End Wrench -->
+                    <path d="M24 20a11 11 0 00-3 15l43 43a9 9 0 0013-13L34 22a11 11 0 00-10-2z" fill="#CBD5E1" stroke="#FFFFFF" stroke-width="2.4"/>
+                    <path d="M19 23l6 6-4 4-6-6" fill="#10271e" stroke="#FFFFFF" stroke-width="2"/>
+                    <!-- Warm Wood/Amber Hammer Handle -->
+                    <path d="M22 73L63 32l6 6-41 41a4.2 4.2 0 01-6-6z" fill="#D97706" stroke="#FFFFFF" stroke-width="2.4"/>
+                    <!-- Forged Steel Claw Head -->
+                    <path d="M54 22l18 18 6-6-7-7c2-5 1-10-4-13-3 3-6 4-10 3l-3 5z" fill="#64748B" stroke="#FFFFFF" stroke-width="2.4"/>
+                </svg>`
+            },
+            pipenipple: {
+                label: "Hex Pipe Bushing (Pipe Fittings)",
+                svg: `<svg class="w-full h-full" viewBox="0 0 96 96" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <!-- Top 3D Brass Hexagonal Collar Face -->
+                    <polygon points="16,25 32,16 64,16 80,25 64,34 32,34" fill="#FACC15" stroke="#FFFFFF" stroke-width="2.4"/>
+                    <!-- Inner Female Threaded Bore Opening -->
+                    <ellipse cx="48" cy="25" rx="18" ry="6.5" fill="#78350F" stroke="#FFFFFF" stroke-width="2"/>
+                    <path d="M33 26.5c4 2.5 26 2.5 30 0" stroke="#FDE047" stroke-width="1.8"/>
+                    <!-- Brass Hex Collar Vertical Flats -->
+                    <path d="M16 25v18l16 6h32l16-6V25" fill="#EAB308" stroke="#FFFFFF" stroke-width="2.4"/>
+                    <line x1="32" y1="34" x2="32" y2="49" stroke="#A16207" stroke-width="2.4"/>
+                    <line x1="64" y1="34" x2="64" y2="49" stroke="#A16207" stroke-width="2.4"/>
+                    <!-- Lower Brass Male Threaded Barrel -->
+                    <path d="M25 49v26c0 5 46 5 46 0V49" fill="#CA8A04" stroke="#FFFFFF" stroke-width="2.4"/>
+                    <!-- Deep Ribbed Male Pipe Threads -->
+                    <path d="M23 55c10 4 40 4 50 0" stroke="#FEF08A" stroke-width="2.6"/>
+                    <path d="M23 62c10 4 40 4 50 0" stroke="#FEF08A" stroke-width="2.6"/>
+                    <path d="M23 69c10 4 40 4 50 0" stroke="#FEF08A" stroke-width="2.6"/>
+                </svg>`
+            },
+            airhose: {
+                label: "Air Impact Wrench (Pneumatic / Fittings)",
+                svg: `<svg class="w-full h-full" viewBox="0 0 96 96" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <!-- Chrome Square Drive Anvil Facing Left -->
+                    <rect x="8" y="26" width="12" height="10" rx="1.5" fill="#CBD5E1" stroke="#FFFFFF" stroke-width="2.2"/>
+                    <line x1="12" y1="26" x2="12" y2="36" stroke="#475569" stroke-width="1.8"/>
+                    <!-- Dark Gunmetal Hammer Nose Cone -->
+                    <path d="M20 22h5v-4h24v26H25v-4h-5V22z" fill="#1E293B" stroke="#FFFFFF" stroke-width="2.4"/>
+                    <!-- Slate-Gray Motor Housing & Contoured Pistol Grip -->
+                    <path d="M49 17h29a4 4 0 014 4v21a4 4 0 01-4 4H70l4 33a3 3 0 01-3 3H55a3 3 0 01-3-3l2-33h-5V17z" fill="#64748B" stroke="#FFFFFF" stroke-width="2.4"/>
+                    <!-- Black Overmolded Grip Panels -->
+                    <path d="M67 46h4l3 29h-5l-2-29z" fill="#1E293B"/>
+                    <path d="M54 51c2 2 2 5 0 7 2 2 2 5 0 7 2 2 2 5 0 7h3l1-21h-4z" fill="#1E293B"/>
+                    <!-- Black Front Trigger -->
+                    <path d="M49 44h-4c-1.5 0-2.5 1-2.5 2.5v4c0 1.5 1 2.5 2.5 2.5h4V44z" fill="#0F172A" stroke="#FFFFFF" stroke-width="1.8"/>
+                    <!-- White & Red Side Brand Plate ("CH") -->
+                    <rect x="55" y="27" width="21" height="7" rx="1.2" fill="#F8FAFC" stroke="#0F172A" stroke-width="1.2"/>
+                    <rect x="57" y="29" width="7" height="3.2" rx="0.6" fill="#DC2626"/>
+                    <line x1="66" y1="30.5" x2="74" y2="30.5" stroke="#1E293B" stroke-width="1.6"/>
+                    <!-- Bottom Air Inlet Coupler -->
+                    <rect x="59" y="82" width="10" height="6" rx="1.5" fill="#94A3B8" stroke="#FFFFFF" stroke-width="1.8"/>
+                </svg>`
+            },
+            plumbing: {
+                label: "Pipe Valve & Drop (Plumbing)",
+                svg: `<svg class="w-full h-full" viewBox="0 0 96 96" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 56h18v14H14z" fill="#94A3B8" stroke="#FFFFFF" stroke-width="2.4"/>
+                    <path d="M32 58h32c6 0 10 4 10 10v6H60v-4c0-1.5-1-2-2.5-2H32V58z" fill="#CBD5E1" stroke="#FFFFFF" stroke-width="2.4"/>
+                    <line x1="48" y1="36" x2="48" y2="58" stroke="#E2E8F0" stroke-width="4"/>
+                    <!-- Red Gate Valve Wheel -->
+                    <ellipse cx="48" cy="32" rx="18" ry="5.5" fill="#DC2626" stroke="#FFFFFF" stroke-width="2.4"/>
+                    <line x1="36" y1="32" x2="60" y2="32" stroke="#FFFFFF" stroke-width="2"/>
+                    <!-- Blue Water Drop -->
+                    <path d="M67 78c0 4-3 7-6.5 7S54 82 54 78c0-3.5 6.5-10 6.5-10S67 74.5 67 78z" fill="#38BDF8" stroke="#FFFFFF" stroke-width="2"/>
+                </svg>`
+            },
+            electrical: {
+                label: "Power Plug & Bolt (Electrical)",
+                svg: `<svg class="w-full h-full" viewBox="0 0 96 96" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <!-- Brass Prongs -->
+                    <line x1="38" y1="16" x2="38" y2="32" stroke="#FACC15" stroke-width="4.5"/>
+                    <line x1="58" y1="16" x2="58" y2="32" stroke="#FACC15" stroke-width="4.5"/>
+                    <!-- High-Vis Orange/Yellow Plug Body -->
+                    <path d="M26 32h44v14c0 12-10 22-22 22s-22-10-22-22V32z" fill="#F97316" stroke="#FFFFFF" stroke-width="2.6"/>
+                    <!-- Bright Yellow Lightning Bolt -->
+                    <path d="M50 38l-8 11h8l-2 11 9-12h-8l1-10z" fill="#FACC15" stroke="#FFFFFF" stroke-width="1.4"/>
+                    <!-- Dark Strain Relief & Cord -->
+                    <path d="M43 68h10v8H43z" fill="#1E293B" stroke="#FFFFFF" stroke-width="2.2"/>
+                    <path d="M48 76v8" stroke="#94A3B8" stroke-width="4.2"/>
+                </svg>`
+            },
+            surgeprotector: {
+                label: "Yellow GFCI Quad Box (Electrical)",
+                svg: `<svg class="w-full h-full" viewBox="0 0 96 96" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <!-- Yellow Power Cord & Black Strain Relief on Left -->
+                    <path d="M8 78c4-14 8-24 14-24" stroke="#FFFFFF" stroke-width="6.5"/>
+                    <path d="M8 78c4-14 8-24 14-24" stroke="#FACC15" stroke-width="4.2"/>
+                    <rect x="20" y="49" width="7" height="10" rx="1.5" fill="#1E293B" stroke="#FFFFFF" stroke-width="1.8"/>
+                    <!-- Two Flipped-Open Black Weatherproof Caps Above Housing -->
+                    <ellipse cx="47" cy="21" rx="8" ry="5.5" fill="#1E293B" stroke="#FFFFFF" stroke-width="2"/>
+                    <ellipse cx="67" cy="21" rx="8" ry="5.5" fill="#1E293B" stroke="#FFFFFF" stroke-width="2"/>
+                    <!-- Bright Yellow Quad GFCI Box Housing with White Border -->
+                    <rect x="26" y="27" width="56" height="46" rx="6" fill="#FACC15" stroke="#FFFFFF" stroke-width="2.6"/>
+                    <!-- Top-Left Open 3-Prong Outlet -->
+                    <circle cx="47" cy="40" r="7.5" fill="#0F172A" stroke="#CA8A04" stroke-width="1.4"/>
+                    <line x1="44.5" y1="37" x2="44.5" y2="41" stroke="#F8FAFC" stroke-width="1.8"/>
+                    <line x1="49.5" y1="37" x2="49.5" y2="41" stroke="#F8FAFC" stroke-width="1.8"/>
+                    <circle cx="47" cy="43.5" r="1.2" fill="#F8FAFC"/>
+                    <!-- Top-Right Open 3-Prong Outlet -->
+                    <circle cx="67" cy="40" r="7.5" fill="#0F172A" stroke="#CA8A04" stroke-width="1.4"/>
+                    <line x1="64.5" y1="37" x2="64.5" y2="41" stroke="#F8FAFC" stroke-width="1.8"/>
+                    <line x1="69.5" y1="37" x2="69.5" y2="41" stroke="#F8FAFC" stroke-width="1.8"/>
+                    <circle cx="67" cy="43.5" r="1.2" fill="#F8FAFC"/>
+                    <!-- Bottom-Left Green Illuminated Reset/Off Switch -->
+                    <rect x="31" y="52" width="6.5" height="14" rx="1.5" fill="#1E293B"/>
+                    <rect x="32.5" y="55" width="3.5" height="8" rx="0.8" fill="#84CC16" stroke="#BEF264" stroke-width="0.8"/>
+                    <!-- Bottom-Center & Bottom-Right Closed Black Weatherproof Covers -->
+                    <circle cx="47" cy="59" r="7.8" fill="#1E293B" stroke="#0F172A" stroke-width="1.5"/>
+                    <circle cx="67" cy="59" r="7.8" fill="#1E293B" stroke="#0F172A" stroke-width="1.5"/>
+                </svg>`
+            },
+            paint: {
+                label: "Paint Roller (Paint)",
+                svg: `<svg class="w-full h-full" viewBox="0 0 96 96" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <!-- Bright Cyan/Blue Paint Roller Sleeve -->
+                    <rect x="20" y="18" width="44" height="18" rx="4" fill="#0EA5E9" stroke="#FFFFFF" stroke-width="2.6"/>
+                    <!-- Chrome Roller Frame -->
+                    <path d="M64 27h9a4 4 0 014 4v9a4 4 0 01-4 4H46a4 4 0 00-4 4v8" stroke="#E2E8F0" stroke-width="3.4"/>
+                    <!-- Warm Wood/Amber Grip Handle -->
+                    <rect x="37" y="56" width="10" height="24" rx="4" fill="#F59E0B" stroke="#FFFFFF" stroke-width="2.4"/>
+                    <!-- Paint Drips -->
+                    <path d="M27 36v8M35 36v13M44 36v6" stroke="#38BDF8" stroke-width="3.2"/>
+                </svg>`
+            },
+            lumber: {
+                label: "Stacked Wood (Lumber)",
+                svg: `<svg class="w-full h-full" viewBox="0 0 96 96" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="16,32 56,18 82,28 42,42" fill="#FBBF24" stroke="#FFFFFF" stroke-width="2.4"/>
+                    <polygon points="16,32 42,42 42,52 16,42" fill="#D97706" stroke="#FFFFFF" stroke-width="2.4"/>
+                    <polygon points="42,42 82,28 82,38 42,52" fill="#B45309" stroke="#FFFFFF" stroke-width="2.4"/>
+                    <polygon points="16,52 42,62 42,72 16,62" fill="#D97706" stroke="#FFFFFF" stroke-width="2.4"/>
+                    <polygon points="42,62 82,48 82,58 42,72" fill="#B45309" stroke="#FFFFFF" stroke-width="2.4"/>
+                    <circle cx="29" cy="40" r="2.2" stroke="#FEF3C7" stroke-width="1.8"/>
+                    <circle cx="29" cy="60" r="2.2" stroke="#FEF3C7" stroke-width="1.8"/>
+                </svg>`
+            },
+            fasteners: {
+                label: "Hex Bolt & Nut (Fasteners)",
+                svg: `<svg class="w-full h-full" viewBox="0 0 96 96" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <!-- Enlarged Zinc-Plated Steel Hex Bolt Head -->
+                    <path d="M12 10h46v15H12z" fill="#CBD5E1" stroke="#FFFFFF" stroke-width="2.6"/>
+                    <line x1="27" y1="10" x2="27" y2="25" stroke="#64748B" stroke-width="2.6"/>
+                    <line x1="43" y1="10" x2="43" y2="25" stroke="#64748B" stroke-width="2.6"/>
+                    <!-- Enlarged Threaded Bolt Shaft -->
+                    <path d="M23 25h24v56l-5 5H28l-5-5V25z" fill="#94A3B8" stroke="#FFFFFF" stroke-width="2.6"/>
+                    <!-- Bold Screw Threads -->
+                    <line x1="23" y1="35" x2="47" y2="31" stroke="#F8FAFC" stroke-width="3"/>
+                    <line x1="23" y1="45" x2="47" y2="41" stroke="#F8FAFC" stroke-width="3"/>
+                    <line x1="23" y1="55" x2="47" y2="51" stroke="#F8FAFC" stroke-width="3"/>
+                    <line x1="23" y1="65" x2="47" y2="61" stroke="#F8FAFC" stroke-width="3"/>
+                    <line x1="23" y1="75" x2="47" y2="71" stroke="#F8FAFC" stroke-width="3"/>
+                    <!-- Enlarged Brass/Gold Hex Nut -->
+                    <polygon points="69,44 86,54 86,74 69,84 52,74 52,54" fill="#FACC15" stroke="#FFFFFF" stroke-width="2.6"/>
+                    <circle cx="69" cy="64" r="6.5" fill="#10271e" stroke="#FFFFFF" stroke-width="2.4"/>
+                </svg>`
+            },
+            tappingscrew: {
+                label: "Self-Tapping Screw (Fasteners)",
+                svg: `<svg class="w-full h-full" viewBox="0 0 96 96" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <!-- Polished Steel Pan Head -->
+                    <path d="M26 26c0-6 10-10 22-10s22 4 22 10v4H26v-4z" fill="#E2E8F0" stroke="#FFFFFF" stroke-width="2.4"/>
+                    <line x1="48" y1="16" x2="48" y2="23" stroke="#475569" stroke-width="2.4"/>
+                    <line x1="41" y1="20" x2="55" y2="20" stroke="#475569" stroke-width="2.4"/>
+                    <!-- Tapered Steel Shaft & Sharp Point -->
+                    <path d="M40 30h16v35l-8 17-8-17V30z" fill="#94A3B8" stroke="#FFFFFF" stroke-width="2.4"/>
+                    <!-- Bright Steel Tapping Threads -->
+                    <path d="M35 38l26-4" stroke="#FFFFFF" stroke-width="3"/>
+                    <path d="M35 46l26-4" stroke="#FFFFFF" stroke-width="3"/>
+                    <path d="M35 54l26-4" stroke="#FFFFFF" stroke-width="3"/>
+                    <path d="M36 62l24-4" stroke="#FFFFFF" stroke-width="3"/>
+                    <path d="M39 70l18-3" stroke="#FFFFFF" stroke-width="2.8"/>
+                </svg>`
+            },
+            welding: {
+                label: "Lincoln Viking Welding Helmet (Welding)",
+                svg: `<svg class="w-full h-full" viewBox="0 0 96 96" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <!-- Side Headgear Adjustment Knob -->
+                    <rect x="11" y="39" width="7" height="10" rx="2" fill="#0F172A" stroke="#FFFFFF" stroke-width="2"/>
+                    <!-- Angled Matte Charcoal Viking 3350 Shell with White Outline -->
+                    <path d="M27 14c12-4 28-4 38 1l14 14c4 5 5 13 4 24l-3 24c-1 6-6 10-14 11-12 1-24-4-34-15L19 56c-4-6-5-14-3-24l4-12c2-3 4-5 7-6z" fill="#1E293B" stroke="#FFFFFF" stroke-width="2.5"/>
+                    <!-- Sculpted Crown Ridge -->
+                    <path d="M24 22c12 4 22 9 29 15" stroke="#475569" stroke-width="2.2"/>
+                    <!-- Top Lincoln Electric Red & White Emblem -->
+                    <rect x="36" y="15" width="22" height="6.5" rx="1.5" transform="rotate(-8 47 18)" fill="#DC2626" stroke="#FFFFFF" stroke-width="1.4"/>
+                    <!-- Large Violet Auto-Darkening Lens & Frame -->
+                    <polygon points="52,37 78,31 76,65 51,70" fill="#334155" stroke="#FFFFFF" stroke-width="2.2"/>
+                    <polygon points="55,40 75,35 74,58 54,62" fill="#A78BFA"/>
+                    <!-- Lower Solar Strip -->
+                    <polygon points="55,64 74,60 73.5,63.5 54.5,67.5" fill="#7F1D1D"/>
+                </svg>`
+            },
+            weldingtorch: {
+                label: "Copper MIG Welding Wire Spool (Welding)",
+                svg: `<svg class="w-full h-full" viewBox="0 0 96 96" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <!-- Bottom Black Plastic Spool Flange -->
+                    <ellipse cx="48" cy="64" rx="38" ry="16" fill="#0F172A" stroke="#FFFFFF" stroke-width="2.4"/>
+                    <!-- Wound Copper-Coated MIG Welding Wire Barrel -->
+                    <path d="M13 38v24c0 8.5 15.7 15.5 35 15.5S83 70.5 83 62V38" fill="#D97706" stroke="#FFFFFF" stroke-width="2.2"/>
+                    <!-- 8 Fine Horizontal Copper Wire Strand Lines -->
+                    <path d="M13 42c0 8.5 15.7 15 35 15s35-6.5 35-15" stroke="#FDBA74" stroke-width="0.95"/>
+                    <path d="M13 44.8c0 8.5 15.7 15 35 15s35-6.5 35-15" stroke="#9A3412" stroke-width="0.85"/>
+                    <path d="M13 47.6c0 8.5 15.7 15 35 15s35-6.5 35-15" stroke="#FDBA74" stroke-width="0.95"/>
+                    <path d="M13 50.4c0 8.5 15.7 15 35 15s35-6.5 35-15" stroke="#9A3412" stroke-width="0.85"/>
+                    <path d="M13 53.2c0 8.5 15.7 15 35 15s35-6.5 35-15" stroke="#FDBA74" stroke-width="0.95"/>
+                    <path d="M13 56c0 8.5 15.7 15 35 15s35-6.5 35-15" stroke="#9A3412" stroke-width="0.85"/>
+                    <path d="M13 58.8c0 8.5 15.7 15 35 15s35-6.5 35-15" stroke="#FDBA74" stroke-width="0.95"/>
+                    <path d="M13 61.6c0 8.5 15.7 15 35 15s35-6.5 35-15" stroke="#9A3412" stroke-width="0.85"/>
+                    <!-- Top Black Ribbed Plastic Spool Flange -->
+                    <ellipse cx="48" cy="36" rx="38" ry="16" fill="#1E293B" stroke="#FFFFFF" stroke-width="2.4"/>
+                    <!-- Radial Ribbing & Center Arbor Hub -->
+                    <ellipse cx="48" cy="35" rx="23" ry="9" stroke="#334155" stroke-width="1.6"/>
+                    <ellipse cx="48" cy="35" rx="12" ry="5" fill="#090D16" stroke="#64748B" stroke-width="1.8"/>
+                    <line x1="25" y1="35" x2="36" y2="35" stroke="#475569" stroke-width="1.6"/>
+                    <line x1="60" y1="35" x2="71" y2="35" stroke="#475569" stroke-width="1.6"/>
+                    <!-- White & Red Lincoln Spec Sticker on Front Flange -->
+                    <rect x="36" y="42.5" width="24" height="6.5" rx="1.2" fill="#F8FAFC"/>
+                    <rect x="38" y="43.8" width="8" height="2" fill="#DC2626"/>
+                    <line x1="48" y1="44.8" x2="58" y2="44.8" stroke="#1E293B" stroke-width="1.3"/>
+                    <line x1="38" y1="47.2" x2="56" y2="47.2" stroke="#475569" stroke-width="1.2"/>
+                </svg>`
+            },
+            hardware: {
+                label: "Strap Gate Hinge (Hardware)",
+                svg: `<svg class="w-full h-full" viewBox="0 0 96 96" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <!-- Galvanized Steel Mounting Plate (Left) -->
+                    <rect x="14" y="20" width="22" height="56" rx="3" fill="#CBD5E1" stroke="#FFFFFF" stroke-width="2.4"/>
+                    <!-- Mounting Screw Holes -->
+                    <circle cx="25" cy="30" r="2.8" fill="#10271e" stroke="#64748B" stroke-width="1.5"/>
+                    <circle cx="25" cy="48" r="2.8" fill="#10271e" stroke="#64748B" stroke-width="1.5"/>
+                    <circle cx="25" cy="66" r="2.8" fill="#10271e" stroke="#64748B" stroke-width="1.5"/>
+                    <!-- Tapered Strap Leaf (Right) -->
+                    <path d="M36 33l44 8c2.5 0.5 4 2.5 4 5v4c0 2.5-1.5 4.5-4 5l-44 8V33z" fill="#94A3B8" stroke="#FFFFFF" stroke-width="2.4"/>
+                    <!-- Strap Bolt Holes -->
+                    <circle cx="52" cy="48" r="2.6" fill="#10271e" stroke="#475569" stroke-width="1.4"/>
+                    <circle cx="66" cy="48" r="2.4" fill="#10271e" stroke="#475569" stroke-width="1.4"/>
+                    <circle cx="77" cy="48" r="2" fill="#10271e" stroke="#475569" stroke-width="1.4"/>
+                    <!-- Center Hinge Knuckles & Pin -->
+                    <rect x="32" y="25" width="8" height="46" rx="2.5" fill="#E2E8F0" stroke="#FFFFFF" stroke-width="2.2"/>
+                    <line x1="32" y1="36" x2="40" y2="36" stroke="#475569" stroke-width="2"/>
+                    <line x1="32" y1="60" x2="40" y2="60" stroke="#475569" stroke-width="2"/>
+                </svg>`
+            },
+            spring: {
+                label: "Compression Spring (Hardware)",
+                svg: `<svg class="w-full h-full" viewBox="0 0 96 96" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <g transform="rotate(-32 48 48)">
+                        <!-- Back Return Segments of Fine-Wire Compression Spring -->
+                        <path d="M31 20L65 25" stroke="#64748B" stroke-width="3.2"/>
+                        <path d="M31 29L65 34" stroke="#64748B" stroke-width="3.2"/>
+                        <path d="M31 38L65 43" stroke="#64748B" stroke-width="3.2"/>
+                        <path d="M31 47L65 52" stroke="#64748B" stroke-width="3.2"/>
+                        <path d="M31 56L65 61" stroke="#64748B" stroke-width="3.2"/>
+                        <path d="M31 65L65 70" stroke="#64748B" stroke-width="3.2"/>
+                        <!-- Top Flat Ground End Coil -->
+                        <rect x="29" y="15.5" width="38" height="4.5" rx="2.2" fill="#CBD5E1" stroke="#FFFFFF" stroke-width="1.6"/>
+                        <!-- Front Angled Fine Steel Wire Coils with Crisp White Outline -->
+                        <path d="M65 25L31 29" stroke="#FFFFFF" stroke-width="4.6"/>
+                        <path d="M65 25L31 29" stroke="#E2E8F0" stroke-width="2.6"/>
+                        <path d="M65 34L31 38" stroke="#FFFFFF" stroke-width="4.6"/>
+                        <path d="M65 34L31 38" stroke="#E2E8F0" stroke-width="2.6"/>
+                        <path d="M65 43L31 47" stroke="#FFFFFF" stroke-width="4.6"/>
+                        <path d="M65 43L31 47" stroke="#E2E8F0" stroke-width="2.6"/>
+                        <path d="M65 52L31 56" stroke="#FFFFFF" stroke-width="4.6"/>
+                        <path d="M65 52L31 56" stroke="#E2E8F0" stroke-width="2.6"/>
+                        <path d="M65 61L31 65" stroke="#FFFFFF" stroke-width="4.6"/>
+                        <path d="M65 61L31 65" stroke="#E2E8F0" stroke-width="2.6"/>
+                        <path d="M65 70L31 74" stroke="#FFFFFF" stroke-width="4.6"/>
+                        <path d="M65 70L31 74" stroke="#E2E8F0" stroke-width="2.6"/>
+                        <!-- Bottom Flat Ground End Coil -->
+                        <rect x="29" y="74" width="38" height="4.5" rx="2.2" fill="#CBD5E1" stroke="#FFFFFF" stroke-width="1.6"/>
+                    </g>
+                </svg>`
+            },
+            packout: {
+                label: "Modular Tool Chest (Milwaukee Packout)",
+                svg: `<svg class="w-full h-full" viewBox="0 0 96 96" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <!-- Steel Telescoping Handle -->
+                    <path d="M36 22v-5a3 3 0 013-3h18a3 3 0 013 3v5" stroke="#E2E8F0" stroke-width="3.4"/>
+                    <!-- Top Red Packout Organizer -->
+                    <rect x="20" y="22" width="56" height="22" rx="3.5" fill="#DC2626" stroke="#FFFFFF" stroke-width="2.4"/>
+                    <line x1="34" y1="22" x2="34" y2="44" stroke="#1E293B" stroke-width="2.6"/>
+                    <line x1="62" y1="22" x2="62" y2="44" stroke="#1E293B" stroke-width="2.6"/>
+                    <!-- Bottom Red Rolling Toolbox -->
+                    <rect x="18" y="44" width="60" height="30" rx="3.5" fill="#B91C1C" stroke="#FFFFFF" stroke-width="2.4"/>
+                    <!-- Black Front Latch -->
+                    <rect x="40" y="51" width="16" height="7" rx="1.5" fill="#1E293B" stroke="#FFFFFF" stroke-width="1.8"/>
+                    <!-- Heavy-Duty Black & Red Wheels -->
+                    <circle cx="28" cy="79" r="5.5" fill="#1E293B" stroke="#FFFFFF" stroke-width="2.2"/>
+                    <circle cx="28" cy="79" r="2" fill="#EF4444"/>
+                    <circle cx="68" cy="79" r="5.5" fill="#1E293B" stroke="#FFFFFF" stroke-width="2.2"/>
+                    <circle cx="68" cy="79" r="2" fill="#EF4444"/>
+                </svg>`
+            },
+            torpedolevel: {
+                label: "Blue Torpedo Level (Measuring / Layout)",
+                svg: `<svg class="w-full h-full" viewBox="0 0 96 96" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <g transform="rotate(-38 48 48)">
+                        <!-- Tapered Blue Empire Torpedo Body with White Outline -->
+                        <path d="M 6 41 L 20 38 L 76 38 L 90 41 L 90 55 L 76 58 L 20 58 L 6 55 Z" fill="#0284C7" stroke="#FFFFFF" stroke-width="2.4"/>
+                        <!-- Top & Bottom Silver Aluminum Frame Rails -->
+                        <rect x="20" y="38.2" width="56" height="3.2" fill="#E2E8F0"/>
+                        <rect x="20" y="54.6" width="56" height="3.2" fill="#E2E8F0"/>
+                        <!-- Left & Right Hang Holes -->
+                        <circle cx="13.5" cy="48" r="2.6" fill="#10271e" stroke="#FFFFFF" stroke-width="1.4"/>
+                        <circle cx="82.5" cy="48" r="2.6" fill="#10271e" stroke="#FFFFFF" stroke-width="1.4"/>
+                        <!-- Left Vertical Vial Window -->
+                        <rect x="24" y="42.5" width="9" height="11" rx="2" fill="#0F172A" stroke="#38BDF8" stroke-width="1.2"/>
+                        <rect x="26" y="43.5" width="5" height="9" rx="1" fill="#FACC15"/>
+                        <line x1="26" y1="47" x2="31" y2="47" stroke="#0F172A" stroke-width="1.2"/>
+                        <!-- Center Horizontal Vial Window -->
+                        <rect x="40.5" y="43.5" width="15" height="9" rx="2" fill="#0F172A" stroke="#38BDF8" stroke-width="1.2"/>
+                        <rect x="42" y="45" width="12" height="6" rx="1" fill="#FACC15"/>
+                        <line x1="46.5" y1="45" x2="46.5" y2="51" stroke="#0F172A" stroke-width="1.2"/>
+                        <line x1="49.5" y1="45" x2="49.5" y2="51" stroke="#0F172A" stroke-width="1.2"/>
+                        <!-- Right 45-Degree Vial Window -->
+                        <rect x="63" y="42.5" width="9" height="11" rx="2" fill="#0F172A" stroke="#38BDF8" stroke-width="1.2"/>
+                        <rect x="65" y="43.5" width="5" height="9" rx="1" transform="rotate(-35 67.5 48)" fill="#FACC15"/>
+                    </g>
+                </svg>`
+            },
+            milwaukee: {
+                label: "Milwaukee Wordmark & Bolt (Packout)",
+                svg: `<svg class="w-full h-full" viewBox="0 0 180 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <g transform="rotate(-14 90 48)">
+                        <!-- Slanted Red "Milwaukee" Wordmark with Crisp White Outline -->
+                        <text x="12" y="54" fill="#DC2626" stroke="#FFFFFF" stroke-width="3.2" paint-order="stroke fill" font-family="'Barlow Condensed', 'Arial Black', Impact, sans-serif" font-weight="900" font-style="italic" font-size="40" letter-spacing="-1">Milwaukee</text>
+                        <!-- Signature Red Lightning Bolt Underline with White Border -->
+                        <path d="M 8 73 L 64 59 L 60 66 L 116 56 L 112 63 L 172 52 L 112 70 L 116 63 L 60 73 L 64 66 Z" fill="#DC2626" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round"/>
+                    </g>
+                </svg>`
+            },
+            cutting: {
+                label: "Diablo Circular Saw Blade (Cutting Tools)",
+                svg: `<svg class="w-full h-full" viewBox="0 0 96 96" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <!-- Silver Carbide-Tipped Saw Teeth Ring -->
+                    <path d="M48 8l3.5 6.5M58.5 9.5l2 7M68 13.5l0.5 7.5M76.5 19.5l-1 7.5M82.5 28l-2.5 7M86.5 37.5l-4 6.2M88 48l-5.5 5M86.5 58.5l-7 2M82.5 68l-7.5 0.5M76.5 76.5l-7.5-1M68 82.5l-7-2.5M58.5 86.5l-6.2-4M48 88l-5-5.5M37.5 86.5l-2-7M28 82.5l-0.5-7.5M19.5 76.5l1-7.5M13.5 68l2.5-7M9.5 58.5l4-6.2M8 48l5.5-5M9.5 37.5l7-2M13.5 28l7.5-0.5M19.5 19.5l7.5 1M28 13.5l7 2.5M37.5 9.5l6.2 4" stroke="#E2E8F0" stroke-width="3.2"/>
+                    <!-- Signature Red Diablo Blade Body -->
+                    <circle cx="48" cy="48" r="34" fill="#DC2626" stroke="#FFFFFF" stroke-width="2.2"/>
+                    <!-- Laser-Cut Stabilizer Vents -->
+                    <path d="M22 36c4-2 7-1 8 2" stroke="#FFFFFF" stroke-width="1.8" opacity="0.85"/>
+                    <path d="M74 60c-4 2-7 1-8-2" stroke="#FFFFFF" stroke-width="1.8" opacity="0.85"/>
+                    <path d="M40 22c3-1 6 0 7 2" stroke="#0F172A" stroke-width="1.6" opacity="0.7"/>
+                    <path d="M56 74c-3 1-6 0-7-2" stroke="#0F172A" stroke-width="1.6" opacity="0.7"/>
+                    <!-- White Banner & Bold "DIABLO" Wordmark -->
+                    <rect x="21" y="29" width="54" height="12.5" rx="2.5" fill="#FFFFFF"/>
+                    <text x="48" y="38.5" text-anchor="middle" fill="#DC2626" font-family="'Barlow Condensed', 'Arial Black', Impact, sans-serif" font-weight="900" font-style="italic" font-size="11.5" letter-spacing="0.4">DIABLO</text>
+                    <!-- Center Diamond Knockout & Arbor Hole -->
+                    <rect x="42.5" y="47.5" width="11" height="11" rx="1.5" transform="rotate(15 48 53)" stroke="#7F1D1D" stroke-width="1.6" fill="none"/>
+                    <circle cx="48" cy="53" r="4.2" fill="#FFFFFF" stroke="#991B1B" stroke-width="1.5"/>
+                    <!-- Bottom Spec Box -->
+                    <rect x="30" y="63" width="36" height="8" rx="1.5" stroke="#FFFFFF" stroke-width="1.2" fill="#B91C1C"/>
+                    <text x="48" y="69" text-anchor="middle" fill="#FFFFFF" font-family="'Barlow Condensed', sans-serif" font-weight="800" font-size="6.8" letter-spacing="0.5">7¼" • 56T</text>
+                </svg>`
+            },
+            drillbit: {
+                label: "Black & Gold Jobber Drill Bit (Cutting Tools)",
+                svg: `<svg class="w-full h-full" viewBox="0 0 96 96" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <g transform="rotate(42 48 48)">
+                        <!-- Black Oxide Smooth Cylindrical Shank (Bottom) -->
+                        <rect x="42.5" y="54" width="11" height="33" rx="2" fill="#1E293B" stroke="#FFFFFF" stroke-width="2.2"/>
+                        <line x1="45.5" y1="56" x2="45.5" y2="85" stroke="#475569" stroke-width="1.4"/>
+                        <!-- Jobber Drill Bit Body & Split Point Tip -->
+                        <path d="M42.5 54V16l5.5-7 5.5 7v38H42.5z" fill="#0F172A" stroke="#FFFFFF" stroke-width="2.2"/>
+                        <!-- Alternating Titanium-Gold Spiral Flute Lands -->
+                        <path d="M42.5 21l11-4.5v5.5l-11 4.5z" fill="#FACC15" stroke="#CA8A04" stroke-width="1.2"/>
+                        <path d="M42.5 31l11-4.5v5.5l-11 4.5z" fill="#FACC15" stroke="#CA8A04" stroke-width="1.2"/>
+                        <path d="M42.5 41l11-4.5v5.5l-11 4.5z" fill="#FACC15" stroke="#CA8A04" stroke-width="1.2"/>
+                        <path d="M42.5 50l11-4.5v4.5l-11 4.5z" fill="#FACC15" stroke="#CA8A04" stroke-width="1.2"/>
+                        <!-- Gold Cutting Point Tip -->
+                        <polygon points="48,9 53.5,16 48,14.5" fill="#FACC15"/>
+                    </g>
+                </svg>`
+            },
+            chemicals: {
+                label: "MRO Aerosol & Never-Seez Can (Paint & Chemicals)",
+                svg: `<svg class="w-full h-full" viewBox="0 0 96 96" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <!-- Tall Seymour MRO Aerosol Can (Left) -->
+                    <!-- Safety Yellow Cap -->
+                    <rect x="17" y="10" width="24" height="15" rx="2" fill="#FACC15" stroke="#FFFFFF" stroke-width="2.2"/>
+                    <!-- Silver Rim -->
+                    <line x1="15" y1="25" x2="43" y2="25" stroke="#CBD5E1" stroke-width="2.6"/>
+                    <!-- Dark Charcoal Tall Can Body -->
+                    <rect x="16" y="25" width="26" height="58" rx="2" fill="#1E293B" stroke="#FFFFFF" stroke-width="2.2"/>
+                    <!-- Subtle White Top Brand Bar & Bold Orange-Red "MRO" -->
+                    <rect x="23" y="31" width="12" height="3.5" rx="0.8" fill="#F8FAFC"/>
+                    <text x="29" y="51" text-anchor="middle" fill="#F97316" font-family="'Barlow Condensed', 'Arial Black', Impact, sans-serif" font-weight="900" font-size="14" letter-spacing="0.2">MRO</text>
+                    <line x1="21" y1="57" x2="37" y2="57" stroke="#F97316" stroke-width="2"/>
+                    <line x1="22" y1="66" x2="36" y2="66" stroke="#94A3B8" stroke-width="1.8"/>
+
+                    <!-- Shorter Never-Seez Anti-Seize Can (Right) -->
+                    <!-- Ribbed Silver Screw Cap -->
+                    <rect x="56" y="34" width="20" height="7" rx="2" fill="#CBD5E1" stroke="#FFFFFF" stroke-width="2"/>
+                    <line x1="60" y1="34" x2="60" y2="38" stroke="#475569" stroke-width="1.4"/>
+                    <line x1="64" y1="34" x2="64" y2="38" stroke="#475569" stroke-width="1.4"/>
+                    <line x1="68" y1="34" x2="68" y2="38" stroke="#475569" stroke-width="1.4"/>
+                    <line x1="72" y1="34" x2="72" y2="38" stroke="#475569" stroke-width="1.4"/>
+                    <!-- Metal Top Shoulder -->
+                    <rect x="49" y="41" width="34" height="4" rx="1.5" fill="#E2E8F0" stroke="#FFFFFF" stroke-width="1.8"/>
+                    <!-- Navy & White & Royal-Blue Canister Body -->
+                    <rect x="50" y="45" width="32" height="38" rx="2" fill="#0F172A" stroke="#FFFFFF" stroke-width="2.2"/>
+                    <!-- White Center Band with Red Hexagon Accent -->
+                    <rect x="51.2" y="54" width="29.6" height="9" fill="#FFFFFF"/>
+                    <circle cx="55.5" cy="58.5" r="2.2" fill="#DC2626"/>
+                    <line x1="60" y1="58.5" x2="78" y2="58.5" stroke="#0F172A" stroke-width="2.4"/>
+                    <!-- Royal Blue Lower Band -->
+                    <rect x="51.2" y="63" width="29.6" height="11" fill="#1D4ED8"/>
+                    <line x1="55" y1="67" x2="77" y2="67" stroke="#93C5FD" stroke-width="1.6"/>
+                    <line x1="55" y1="70.5" x2="77" y2="70.5" stroke="#93C5FD" stroke-width="1.6"/>
+                </svg>`
+            },
+            safety: {
+                label: "Full-Brim Hard Hat (Safety)",
+                svg: `<svg class="w-full h-full" viewBox="0 0 96 96" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <!-- Continuous Side-Profile Full-Brim Yellow Hard Hat Silhouette with Crisp White Outline -->
+                    <path d="M48 21c16 0 30 13 33 34l9 6c2 1.3 2 4-0.5 4.8-14 4.2-69 4.2-83 0-2.5-0.8-2.5-3.5-0.5-4.8l9-6c3-21 17-34 33-34z" fill="#FACC15" stroke="#FFFFFF" stroke-width="2.6"/>
+                    <!-- Top Peaked Crown Fin & Sculpted Side Ribs -->
+                    <path d="M35 25c4-2.5 8.5-4 13-4s9 1.5 13 4" stroke="#CA8A04" stroke-width="2.2"/>
+                    <path d="M26 36c6-6 14-10 22-11" stroke="#CA8A04" stroke-width="2.2"/>
+                    <path d="M70 36c-6-6-14-10-22-11" stroke="#CA8A04" stroke-width="2.2"/>
+                    <!-- Glossy Highlight Curve on Dome -->
+                    <path d="M32 37c6-4 14-6 23-5" stroke="#FEF9C3" stroke-width="2.6" opacity="0.85"/>
+                    <!-- Center Side Accessory Slot Lug & Brim Transition -->
+                    <rect x="44" y="54" width="8" height="7" rx="1.2" fill="#EAB308" stroke="#CA8A04" stroke-width="1.8"/>
+                    <path d="M14 56c10 3 58 3 68 0" stroke="#CA8A04" stroke-width="2"/>
+                    <!-- Lower Brim Edge Highlight -->
+                    <path d="M10 64c12 3.5 64 3.5 76 0" stroke="#FEF08A" stroke-width="1.8"/>
+                </svg>`
+            },
+            safetyglasses: {
+                label: "Wraparound Safety Glasses (Safety)",
+                svg: `<svg class="w-full h-full" viewBox="0 0 96 96" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <!-- Left & Right Temple Arms (Left Arm Visible Through Clear Lens) -->
+                    <path d="M12 44c2-11 12-17 26-16l6 2" stroke="#FFFFFF" stroke-width="4.4"/>
+                    <path d="M12 44c2-11 12-17 26-16l6 2" stroke="#475569" stroke-width="2.4"/>
+                    <path d="M74 44l14-8c3-1.5 5 1 4 5" stroke="#FFFFFF" stroke-width="5.2"/>
+                    <path d="M74 44l14-8c3-1.5 5 1 4 5" stroke="#334155" stroke-width="3"/>
+                    <!-- Clear Polycarbonate Wraparound Lens Shield with Crisp White Frame Edge -->
+                    <path d="M10 43c0-5 5-7 11-5l8 3c3 1 5 1 8 0 11-3 25-3 37 1 2 1 3 3 3 6 0 9-4 15-13 17l-17 4c-5 1-8-2-10-8-1-3-3-3-4 0-2 5-5 7-9 6-9-2-14-10-14-24z" fill="#BAE6FD" fill-opacity="0.38" stroke="#FFFFFF" stroke-width="2.5"/>
+                    <!-- Clear Polycarbonate Diagonal Glare Streaks & Top Brow Edge -->
+                    <path d="M47 45l-6 13M54 46l-5 11M19 43l-3 9" stroke="#FFFFFF" stroke-width="2" opacity="0.9"/>
+                    <path d="M39 40c11-2.5 23-2.5 34 1" stroke="#E0F2FE" stroke-width="1.8"/>
+                    <!-- Clear Rubber Nose Bridge Pads -->
+                    <path d="M31 54l3 7M40 54l-2 7" stroke="#E2E8F0" stroke-width="2.2"/>
+                </svg>`
+            },
+            trafficcone: {
+                label: "Safety Traffic Cone (Automotive / Safety)",
+                svg: `<svg class="w-full h-full" viewBox="0 0 96 96" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <!-- Heavy Black Rubber Base -->
+                    <polygon points="14,78 82,78 87,86 9,86" fill="#1E293B" stroke="#FFFFFF" stroke-width="2.4"/>
+                    <!-- Slightly Taller Solid Safety Orange Cone Body -->
+                    <path d="M43 10h10l18 68H25L43 10z" fill="#F97316" stroke="#FFFFFF" stroke-width="2.4"/>
+                </svg>`
+            },
+            pushbroom: {
+                label: "Shop Push Broom (Cleaning)",
+                svg: `<svg class="w-full h-full" viewBox="0 0 96 96" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <!-- Upright Vertical Wood Broom Handle -->
+                    <rect x="44" y="8" width="8" height="53" rx="3" fill="#D97706" stroke="#FFFFFF" stroke-width="2.4"/>
+                    <!-- Steel Brace Bracket -->
+                    <path d="M31 61L48 45L65 61" stroke="#CBD5E1" stroke-width="2.6"/>
+                    <!-- Matching Wood Broom Head Block -->
+                    <rect x="14" y="61" width="68" height="9" rx="2.5" fill="#D97706" stroke="#FFFFFF" stroke-width="2.4"/>
+                    <!-- Thick Yellow/Amber Bristles -->
+                    <path d="M15 70h66l3 16H12l3-16z" fill="#FACC15" stroke="#FFFFFF" stroke-width="2.2"/>
+                    <line x1="23" y1="70" x2="21" y2="86" stroke="#CA8A04" stroke-width="1.8"/>
+                    <line x1="33" y1="70" x2="32" y2="86" stroke="#CA8A04" stroke-width="1.8"/>
+                    <line x1="43" y1="70" x2="43" y2="86" stroke="#CA8A04" stroke-width="1.8"/>
+                    <line x1="53" y1="70" x2="53" y2="86" stroke="#CA8A04" stroke-width="1.8"/>
+                    <line x1="63" y1="70" x2="64" y2="86" stroke="#CA8A04" stroke-width="1.8"/>
+                    <line x1="73" y1="70" x2="75" y2="86" stroke="#CA8A04" stroke-width="1.8"/>
+                </svg>`
+            },
+            eyebolt: {
+                label: "Forged Eye Bolt & Nut (Rigging / Hardware)",
+                svg: `<svg class="w-full h-full" viewBox="0 0 96 96" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <!-- Forged Steel Eye Ring -->
+                    <circle cx="48" cy="27" r="16" stroke="#FFFFFF" stroke-width="9"/>
+                    <circle cx="48" cy="27" r="16" stroke="#CBD5E1" stroke-width="5.5"/>
+                    <!-- Forged Collar Shoulder -->
+                    <rect x="37" y="42" width="22" height="6" rx="2" fill="#94A3B8" stroke="#FFFFFF" stroke-width="2.2"/>
+                    <!-- Threaded Steel Shaft -->
+                    <path d="M41 48h14v35l-3 3h-8l-3-3V48z" fill="#94A3B8" stroke="#FFFFFF" stroke-width="2.4"/>
+                    <!-- Screw Threads -->
+                    <line x1="41" y1="54" x2="55" y2="52" stroke="#F8FAFC" stroke-width="2.4"/>
+                    <line x1="41" y1="61" x2="55" y2="59" stroke="#F8FAFC" stroke-width="2.4"/>
+                    <line x1="41" y1="75" x2="55" y2="73" stroke="#F8FAFC" stroke-width="2.4"/>
+                    <line x1="41" y1="81" x2="55" y2="79" stroke="#F8FAFC" stroke-width="2.4"/>
+                    <!-- Matching Steel Hex Nut on Shaft -->
+                    <rect x="35" y="64" width="26" height="8" rx="1.5" fill="#CBD5E1" stroke="#FFFFFF" stroke-width="2"/>
+                    <line x1="43" y1="64" x2="43" y2="72" stroke="#64748B" stroke-width="1.8"/>
+                    <line x1="53" y1="64" x2="53" y2="72" stroke="#64748B" stroke-width="1.8"/>
+                </svg>`
+            },
+            shackle: {
+                label: "Screw-Pin Anchor Shackle (Rigging)",
+                svg: `<svg class="w-full h-full" viewBox="0 0 96 96" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <!-- Galvanized Steel U-Bow Body with White Outline -->
+                    <path d="M29 58V40a19 19 0 0138 0v18" stroke="#FFFFFF" stroke-width="11"/>
+                    <path d="M29 58V40a19 19 0 0138 0v18" stroke="#CBD5E1" stroke-width="7"/>
+                    <!-- Left & Right Clevis Eye Ears -->
+                    <circle cx="29" cy="62" r="7.5" fill="#94A3B8" stroke="#FFFFFF" stroke-width="2.4"/>
+                    <circle cx="67" cy="62" r="7.5" fill="#94A3B8" stroke="#FFFFFF" stroke-width="2.4"/>
+                    <!-- Matching Galvanized Steel Screw Pin Through Ears -->
+                    <rect x="15" y="58.5" width="62" height="7" rx="2" fill="#CBD5E1" stroke="#FFFFFF" stroke-width="2.2"/>
+                    <!-- Screw-Pin Eye Head / Collar on Right -->
+                    <circle cx="78" cy="62" r="6" fill="#94A3B8" stroke="#FFFFFF" stroke-width="2.2"/>
+                    <circle cx="78" cy="62" r="2.2" fill="#10271e"/>
+                </svg>`
+            }
+        };
+
+        // Screen 1 Directory State (Completely Independent from Screen 2)
+        const DIRECTORY_DEFAULT = [
+            // Left Column (Top to Bottom, 6 rows)
+            { id: 1, label: "BOLT", value: "BINS", icon: "fasteners", icon2: "tappingscrew" },
+            { id: 2, label: "AISLE", value: "10", icon: "electrical", icon2: "surgeprotector" },
+            { id: 3, label: "AISLE", value: "8", icon: "pipenipple", icon2: "airhose" },
+            { id: 4, label: "AISLE", value: "6", icon: "welding", icon2: "weldingtorch" },
+            { id: 5, label: "AISLE", value: "4", icon: "hardware", icon2: "spring" },
+            { id: 6, label: "AISLE", value: "2", icon: "eyebolt", icon2: "shackle" },
+            // Right Column (Top to Bottom, 6 rows)
+            { id: 7, label: "AISLE", value: "15", icon: "combwrench", icon2: "pliers" },
+            { id: 8, label: "AISLE", value: "13", icon: "torpedolevel", icon2: "packout" },
+            { id: 9, label: "AISLE", value: "11", icon: "cutting", icon2: "drillbit" },
+            { id: 10, label: "AISLE", value: "9", icon: "chemicals", icon2: "paint" },
+            { id: 11, label: "AISLE", value: "3", icon: "safety", icon2: "safetyglasses" },
+            { id: 12, label: "AISLE", value: "1", icon: "trafficcone", icon2: "pushbroom" }
+        ];
+
+        // Screen 2 Holiday Deals State (Completely Independent from Screen 1)
+        const DEALS_DEFAULT = [
+            {
+                id: 101,
+                badge: "SAVE $99.99",
+                brand: "EVOLUTION",
+                sku: "EVOS14MCS+EVO1330001",
+                title: "14\" Steel Cutting Evolution Mitering Chop Saw & Stand",
+                desc: "Includes 0-45° mitering saw, steel cutting blade & mitering stand (Bundle Only).",
+                salePrice: "1,250.00",
+                origPrice: "1,349.99",
+                validDates: "Valid 11/27 - 11/30",
+                imageUrl: "https://www.trick-tools.com/common/images/products/large/s14mcs_combo.jpg",
+                accent: "crimson"
+            },
+            {
+                id: 102,
+                badge: "SAVE $175.00",
+                brand: "EVOLUTION",
+                sku: "EVOS15CPS+EVOCS2",
+                title: "15\" Steel Cutting Evolution Chop Saw w/ 14\" Blade & Stand",
+                desc: "Heavy-duty steel cutting chop saw complete with 14\" blade & stand (Bundle Only).",
+                salePrice: "725.00",
+                origPrice: "900.00",
+                validDates: "Valid 11/27 - 11/30",
+                imageUrl: "https://www.trick-tools.com/common/images/products/main/s15cps-deluxe.jpg",
+                accent: "gold"
+            },
+            {
+                id: 103,
+                badge: "SAVE $34.99",
+                brand: "TRUPER",
+                sku: "DIB702312",
+                title: "Truper 6 CF Professional Steel Wheelbarrow P6",
+                desc: "Heavy-gauge 6 cubic foot steel tray with sturdy contractor handles.",
+                salePrice: "115.00",
+                origPrice: "149.99",
+                validDates: "Valid 11/27 - 11/30",
+                imageUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQT8_HJ9r6LNYZomOvUES0gdc5XfbJXY0_C4_rVId8EsFbGLcuOqTi1yko&s=10",
+                accent: "emerald"
+            },
+            {
+                id: 104,
+                badge: "SAVE $100.99",
+                brand: "GRADE 8 ASSORTMENT",
+                sku: "KIT115",
+                title: "5,270 Pc Grade 8 Hex Cap Screw, Nut & Washer Bolt Bin Kit",
+                desc: "NC Hex Hd C/S, nuts, USS & lock washers (Gr8 ZY) with two 40-hole bolt bins.",
+                salePrice: "799.00",
+                origPrice: "899.99",
+                validDates: "Valid 11/27 - 11/30",
+                imageUrl: "https://macdonaldindustrial.com/wp-content/uploads/2025/02/kit115.png",
+                accent: "crimson"
+            },
+            {
+                id: 105,
+                badge: "SAVE $200.00",
+                brand: "DURABOX",
+                sku: "CL-DB113",
+                title: "Durabox Jobsite Chest 48\" × 24\" × 28\" DB113",
+                desc: "Heavy-duty steel jobsite storage chest built for rugged shop and field security.",
+                salePrice: "499.00",
+                origPrice: "699.00",
+                validDates: "Valid 11/27 - 11/30",
+                imageUrl: "data:image/jpeg;base64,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",
+                accent: "gold"
+            },
+            {
+                id: 106,
+                badge: "SAVE $80.00",
+                brand: "MILWAUKEE",
+                sku: "MIL282922",
+                title: "Milwaukee M18 FUEL 18V Compact Porta Band Saw Kit",
+                desc: "Includes two M18 batteries & rapid charger (Model 2829-22).",
+                salePrice: "499.00",
+                origPrice: "579.00",
+                validDates: "Valid 11/27 - 11/30",
+                icon: "cutting",
+                imageUrl: "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcRVhFPGOIYj1nDTTxMpg52z2qRMXY7Rv1Eqe0X3ea_xHGa1IbSRxKtjafWZWYe6cGjbm4spNmk96F1UlDnPrTFGpjg-B8OcgHQ6V2CCqfn5QWNiP8CXqRKy",
+                accent: "crimson"
+            },
+            {
+                id: 107,
+                badge: "SAVE $20.99",
+                brand: "DEWALT",
+                sku: "DIB364239",
+                title: "DeWalt 20V MAX 1\" Cordless Cable Stapler DCN701B",
+                desc: "Fast, consistent Romex & low-voltage cable stapling (Bare Tool Only).",
+                salePrice: "279.00",
+                origPrice: "299.99",
+                validDates: "Valid 11/27 - 11/30",
+                icon: "electrical",
+                imageUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSZjdOgJSxDtOjUvb8kcRdLXBfWtnQblS5CbXq5yAc9da-i6p84k76sQQ7m&s=10",
+                accent: "gold"
+            },
+            {
+                id: 108,
+                badge: "SAVE $60.99",
+                brand: "MILWAUKEE",
+                sku: "DIB332124",
+                title: "Milwaukee M18 FUEL 18GA 1/4\" Narrow Crown Stapler",
+                desc: "Brushless power with zero ramp-up time (Bare Tool Only • 2749-20).",
+                salePrice: "299.00",
+                origPrice: "359.99",
+                validDates: "Valid 11/27 - 11/30",
+                icon: "drill",
+                imageUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcScAtP9Prkder2HxMdC7cc0bts6w5RZ2mH9mafGcgG-j9eYfwucsJ9BaOc&s=10",
+                accent: "crimson"
+            },
+            {
+                id: 109,
+                badge: "SAVE $67.39",
+                brand: "HOUGEN",
+                sku: "CTD16629",
+                title: "2\" Depth Annular Cutter 5-Pc Set (166295)",
+                desc: "Includes 9/16\", 11/16\", 13/16\", 15/16\" & 1-1/16\" cutters in fitted case.",
+                salePrice: "325.00",
+                origPrice: "392.39",
+                validDates: "Valid 11/27 - 11/30",
+                icon: "drillbit",
+                imageUrl: "data:image/jpeg;base64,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",
+                accent: "gold"
+            },
+            {
+                id: 106,
+                badge: "SAVE $80.00",
+                brand: "MILWAUKEE",
+                sku: "MIL282922",
+                title: "Milwaukee M18 FUEL 18V Compact Porta Band Saw Kit",
+                desc: "Includes two M18 batteries & rapid charger (Model 2829-22).",
+                salePrice: "499.00",
+                origPrice: "579.00",
+                validDates: "Valid 11/27 - 11/30",
+                icon: "cutting",
+                imageUrl: "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcRVhFPGOIYj1nDTTxMpg52z2qRMXY7Rv1Eqe0X3ea_xHGa1IbSRxKtjafWZWYe6cGjbm4spNmk96F1UlDnPrTFGpjg-B8OcgHQ6V2CCqfn5QWNiP8CXqRKy",
+                accent: "crimson"
+            },
+            {
+                id: 107,
+                badge: "SAVE $20.99",
+                brand: "DEWALT",
+                sku: "DIB364239",
+                title: "DeWalt 20V MAX 1\" Cordless Cable Stapler DCN701B",
+                desc: "Fast, consistent Romex & low-voltage cable stapling (Bare Tool Only).",
+                salePrice: "279.00",
+                origPrice: "299.99",
+                validDates: "Valid 11/27 - 11/30",
+                icon: "electrical",
+                imageUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSZjdOgJSxDtOjUvb8kcRdLXBfWtnQblS5CbXq5yAc9da-i6p84k76sQQ7m&s=10",
+                accent: "gold"
+            },
+            {
+                id: 108,
+                badge: "SAVE $60.99",
+                brand: "MILWAUKEE",
+                sku: "DIB332124",
+                title: "Milwaukee M18 FUEL 18GA 1/4\" Narrow Crown Stapler",
+                desc: "Brushless power with zero ramp-up time (Bare Tool Only • 2749-20).",
+                salePrice: "299.00",
+                origPrice: "359.99",
+                validDates: "Valid 11/27 - 11/30",
+                icon: "drill",
+                imageUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcScAtP9Prkder2HxMdC7cc0bts6w5RZ2mH9mafGcgG-j9eYfwucsJ9BaOc&s=10",
+                accent: "crimson"
+            },
+            {
+                id: 109,
+                badge: "SAVE $67.39",
+                brand: "HOUGEN",
+                sku: "CTD16629",
+                title: "2\" Depth Annular Cutter 5-Pc Set (166295)",
+                desc: "Includes 9/16\", 11/16\", 13/16\", 15/16\" & 1-1/16\" cutters in fitted case.",
+                salePrice: "325.00",
+                origPrice: "392.39",
+                validDates: "Valid 11/27 - 11/30",
+                icon: "drillbit",
+                imageUrl: "data:image/jpeg;base64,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",
+                accent: "emerald"
+            },
+            {
+                id: 110,
+                badge: "SAVE $90.99",
+                brand: "MILWAUKEE",
+                sku: "DIB396451",
+                title: "Milwaukee M18 FUEL 16GA Straight Finish Nailer",
+                desc: "Brushless cordless 16-gauge finish nailer (Bare Tool Only • 3020-20).",
+                salePrice: "299.00",
+                origPrice: "389.99",
+                validDates: "Valid 11/27 - 11/30",
+                icon: "drill",
+                imageUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSSLpaiqI7u1rkbmxt031NmzlbXVb5rnCG4-v4iVxSiN4hpG58ONE4KTRM5&s=10",
+                accent: "gold"
+            },
+            {
+                id: 111,
+                badge: "SAVE $30.00",
+                brand: "MILWAUKEE",
+                sku: "MIL254020",
+                title: "23GA Milwaukee M12 Cordless Pin Nailer (2540-20)",
+                desc: "Compact headless pin nailer for delicate trim & molding (Bare Tool Only).",
+                salePrice: "199.00",
+                origPrice: "229.00",
+                validDates: "Valid 11/27 - 11/30",
+                icon: "drill",
+                imageUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQeoq1eGQgY05e9uPOat1G17xpZ6wBmjj_cMt_mFIGEXdKJHfk4mEE-E8A&s=10",
+                accent: "crimson"
+            },
+            {
+                id: 112,
+                badge: "SAVE $20.99",
+                brand: "MILWAUKEE",
+                sku: "DIB374636",
+                title: "Milwaukee M18 PACKOUT Work Light & Charger",
+                desc: "Corded/cordless area light with built-in M18 battery charging (2357-20).",
+                salePrice: "179.00",
+                origPrice: "199.99",
+                validDates: "Valid 11/27 - 11/30",
+                icon: "packout",
+                imageUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQvfnvuFpNZ3ICUHTCKb0axiC_BkvyOAMxD61ed_o3tbg&s=10",
+                accent: "emerald"
+            },
+            {
+                id: 113,
+                badge: "SAVE $59.99",
+                brand: "EMAX",
+                sku: "DIB570100",
+                title: "3/4\" Dr EMAX 1,400 ft/lb Industrial Air Impact Wrench",
+                desc: "High-torque twin-hammer pneumatic impact wrench (Model EATIWH7S1P).",
+                salePrice: "375.00",
+                origPrice: "434.99",
+                validDates: "Valid 11/27 - 11/30",
+                icon: "airhose",
+                imageUrl: "https://cdn11.bigcommerce.com/s-hkw4h/images/stencil/1280x1280/products/887/1874/EATIWH7S1P_1000px-1__26173.1533737348.jpg?c=2",
+                accent: "gold"
+            }
+        ];
+
+        const MACDONALD_M_LOGO_SVG = `
+            <svg class="w-full h-full p-2" viewBox="0 0 100 100" fill="#F37E1C" aria-label="MacDonald Industrial Supply Logo">
+                <path d="M 7 0 L 29 0 L 52 44 L 75 0 L 97 0 L 97 86 L 75 86 L 75 36 L 52 70 L 31 36 L 31 44 L 37 49 L 31 54 L 31 59 L 37 64 L 31 69 L 31 75 L 37 80 L 31 85 L 18 100 L 6 86 L 2 83 L 14 78 L 7 74 L 7 70 L 2 67 L 15 62 L 7 58 L 7 54 L 2 51 L 24 41 L 7 42 L 7 38 L 2 35 L 24 25 L 7 26 L 7 22 L 2 19 L 7 16 Z"/>
+            </svg>
+        `;
+
+        // Seasonal Theme Definitions
+        const SEASON_THEMES = {
+            industrial: {
+                badgeLabel: "INDUSTRIAL",
+                eyebrow: "WELCOME TO",
+                defaultPromoHeading: "FEATURED WORKSHOP DEALS",
+                footerHtml: `Need help finding a tool or part?<br><span class="text-amber-400 font-semibold">Ask any associate</span>`,
+                effect: "none",
+                ornament: "none"
+            },
+            spring50: {
+                badgeLabel: "50TH ANNIVERSARY",
+                eyebrow: "CELEBRATING 50 YEARS • 1976–2026",
+                defaultPromoHeading: "50TH ANNIVERSARY SPECIALS",
+                footerHtml: `Thank you for 50 years of business! Need help?<br><span class="text-amber-300 font-semibold">Ask any associate</span>`,
+                effect: "anniversary",
+                ornament: "anniversary50"
+            },
+            summer: {
+                badgeLabel: "SUMMER EDITION",
+                eyebrow: "SUMMER PROJECT SEASON",
+                defaultPromoHeading: "SUMMER WORKSHOP DEALS",
+                footerHtml: `Gearing up for summer builds? Need help?<br><span class="text-amber-400 font-semibold">Ask any associate</span>`,
+                effect: "summer",
+                ornament: "none"
+            },
+            fall: {
+                badgeLabel: "AUTUMN EDITION",
+                eyebrow: "FALL HARVEST & SHOP SEASON",
+                defaultPromoHeading: "FALL WORKSHOP DEALS",
+                footerHtml: `Ready for fall projects? Need help finding a part?<br><span class="text-amber-400 font-semibold">Ask any associate</span>`,
+                effect: "fall",
+                ornament: "none"
+            },
+            holiday: {
+                badgeLabel: "SNOW / HOLIDAY",
+                eyebrow: "SEASON’S GREETINGS",
+                defaultPromoHeading: "HOLIDAY WORKSHOP DEALS",
+                footerHtml: `Happy Holidays! Need help finding a gift or part?<br><span class="text-amber-400 font-semibold">Ask any associate</span>`,
+                effect: "snow",
+                ornament: "holly"
+            }
+        };
+
+        let currentSeasonTheme = "holiday";
+
+        // In-memory states (completely independent, zero caching)
+        let directoryState = {
+            storeName: "MACDONALD INDUSTRIAL SUPPLY",
+            categories: JSON.parse(JSON.stringify(DIRECTORY_DEFAULT))
+        };
+
+        let dealsState = {
+            promoHeading: "HOLIDAY WORKSHOP DEALS",
+            slideIntervalSec: 7,
+            deals: JSON.parse(JSON.stringify(DEALS_DEFAULT)),
+            screen2Mode: "slideshow", // "slideshow" | "upcoming"
+            upcoming: {
+                heading: "BIG SALE STARTS NEXT WEEK!",
+                subheading: "Huge savings on power tools, fasteners, welding gear & more. Check back Monday!",
+                imageUrl: ""
+            }
+        };
+
+        let currentDealIndex = 0;
+        let isAutoplay = true;
+        let progressPercent = 0;
+        let timerTick = null;
+
+        function escapeHtml(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        // ==========================================
+        // 2. SEASONAL THEME & AMBIENT EFFECTS
+        // ==========================================
+        function renderSeasonalEffects() {
+            const themeCfg = SEASON_THEMES[currentSeasonTheme] || SEASON_THEMES.holiday;
+            ['ambient-layer-1', 'ambient-layer-2'].forEach(layerId => {
+                const layer = document.getElementById(layerId);
+                if (!layer) return;
+                layer.innerHTML = '';
+
+                if (themeCfg.effect === 'snow') {
+                    for (let i = 0; i < 24; i++) {
+                        const flake = document.createElement('span');
+                        flake.className = 'snowflake';
+                        const size = (Math.random() * 4 + 2).toFixed(1);
+                        flake.style.width = `${size}px`;
+                        flake.style.height = `${size}px`;
+                        flake.style.left = `${(Math.random() * 100).toFixed(1)}%`;
+                        flake.style.animationDuration = `${(Math.random() * 8 + 7).toFixed(1)}s`;
+                        flake.style.animationDelay = `-${(Math.random() * 12).toFixed(1)}s`;
+                        layer.appendChild(flake);
+                    }
+                } else if (themeCfg.effect === 'anniversary') {
+                    for (let i = 0; i < 22; i++) {
+                        const spark = document.createElement('span');
+                        spark.className = 'anniversary-sparkle';
+                        const size = (Math.random() * 5 + 3).toFixed(1);
+                        spark.style.width = `${size}px`;
+                        spark.style.height = `${size}px`;
+                        spark.style.left = `${(Math.random() * 96 + 2).toFixed(1)}%`;
+                        spark.style.top = `${(Math.random() * 94 + 3).toFixed(1)}%`;
+                        spark.style.animationDuration = `${(Math.random() * 3.5 + 2.5).toFixed(1)}s`;
+                        spark.style.animationDelay = `-${(Math.random() * 5).toFixed(1)}s`;
+                        layer.appendChild(spark);
+                    }
+                } else if (themeCfg.effect === 'summer') {
+                    const ray = document.createElement('div');
+                    ray.className = 'summer-sunray';
+                    layer.appendChild(ray);
+                } else if (themeCfg.effect === 'fall') {
+                    const leafColors = ['#D97706', '#EA580C', '#B91C1C', '#F59E0B'];
+                    for (let i = 0; i < 16; i++) {
+                        const leaf = document.createElement('span');
+                        leaf.className = 'autumn-leaf';
+                        const size = (Math.random() * 5 + 5).toFixed(1);
+                        leaf.style.width = `${size}px`;
+                        leaf.style.height = `${(size * 0.7).toFixed(1)}px`;
+                        leaf.style.background = leafColors[i % leafColors.length];
+                        leaf.style.left = `${(Math.random() * 96 + 2).toFixed(1)}%`;
+                        leaf.style.animationDuration = `${(Math.random() * 9 + 8).toFixed(1)}s`;
+                        leaf.style.animationDelay = `-${(Math.random() * 12).toFixed(1)}s`;
+                        layer.appendChild(leaf);
+                    }
+                }
+            });
+
+            // Corner Ornaments on Screen 1 Header
+            const leftOrn = document.getElementById('corner-ornament-left');
+            const rightOrn = document.getElementById('corner-ornament-right');
+            if (leftOrn && rightOrn) {
+                if (themeCfg.ornament === 'holly') {
+                    const hollySvg = `<svg class="w-full h-full text-emerald-500/45" viewBox="0 0 36 36" fill="currentColor">
+                        <path d="M18 18c-4-7-11-9-15-6 3 4 2 9-1 13 6 1 12-2 16-7z"/>
+                        <path d="M18 18c4-7 11-9 15-6-3 4-2 9 1 13-6 1-12-2-16-7z" opacity="0.75"/>
+                        <circle cx="18" cy="19" r="2.6" fill="#DC2626"/>
+                        <circle cx="15" cy="21" r="2.2" fill="#DC2626"/>
+                        <circle cx="21" cy="21" r="2.2" fill="#DC2626"/>
+                    </svg>`;
+                    leftOrn.innerHTML = hollySvg;
+                    rightOrn.innerHTML = hollySvg;
+                } else if (themeCfg.ornament === 'anniversary50') {
+                    const badge50Svg = `<div class="w-8 h-8 rounded-full bg-amber-500/20 border border-amber-400/60 flex items-center justify-center font-display font-extrabold text-xs text-amber-300 shadow">50</div>`;
+                    leftOrn.innerHTML = badge50Svg;
+                    rightOrn.innerHTML = badge50Svg;
+                } else {
+                    leftOrn.innerHTML = '';
+                    rightOrn.innerHTML = '';
+                }
+            }
+        }
+
+        function setSeasonTheme(themeKey) {
+            if (!SEASON_THEMES[themeKey]) return;
+            const prevCfg = SEASON_THEMES[currentSeasonTheme];
+            currentSeasonTheme = themeKey;
+            const nextCfg = SEASON_THEMES[themeKey];
+
+            document.body.setAttribute('data-theme', themeKey);
+
+            // Sync dropdowns
+            const topSelect = document.getElementById('theme-selector');
+            const drawerSelect = document.getElementById('setting-season-theme');
+            if (topSelect) topSelect.value = themeKey;
+            if (drawerSelect) drawerSelect.value = themeKey;
+
+            // Update header badge, eyebrow & footer
+            document.getElementById('header-theme-badge-text').textContent = nextCfg.badgeLabel;
+            document.getElementById('display-season-eyebrow').textContent = nextCfg.eyebrow;
+            document.getElementById('display-footer-note').innerHTML = nextCfg.footerHtml;
+
+            // Auto-update Screen 2 heading if it was still using the previous theme's default heading
+            if (!dealsState.promoHeading || dealsState.promoHeading === prevCfg.defaultPromoHeading) {
+                dealsState.promoHeading = nextCfg.defaultPromoHeading;
+                const headingInput = document.getElementById('setting-promo-heading');
+                if (headingInput) headingInput.value = dealsState.promoHeading;
+            }
+
+            renderStoreHeader();
+            renderCategories();
+            renderFeaturedDeal();
+            renderSeasonalEffects();
+            showToast(`Switched to ${nextCfg.badgeLabel} theme`);
+        }
+
+        // ==========================================
+        // 3. RENDERING FUNCTIONS
+        // ==========================================
+        function renderStoreHeader() {
+            const themeCfg = SEASON_THEMES[currentSeasonTheme] || SEASON_THEMES.holiday;
+            document.getElementById('display-store-name').textContent = directoryState.storeName;
+            document.getElementById('display-promo-heading').textContent =
+                dealsState.screen2Mode === 'upcoming'
+                    ? 'UPCOMING SALES'
+                    : (dealsState.promoHeading || themeCfg.defaultPromoHeading);
+        }
+
+        function renderCategories() {
+            const grid = document.getElementById('categories-grid');
+            grid.innerHTML = directoryState.categories.map((cat, index) => {
+                const art = CATEGORY_ART[cat.icon] || CATEGORY_ART.handtools;
+                const art2 = cat.icon2 && CATEGORY_ART[cat.icon2] ? CATEGORY_ART[cat.icon2] : null;
+                const isPrimaryCard = index % 2 === 0;
+                const iconColor = isPrimaryCard ? 'text-[#F37E1C]' : 'text-amber-300';
+                const badgeStyle = isPrimaryCard ? 'aisle-badge-primary' : 'aisle-badge-alt';
+
+                let topLabel = cat.label !== undefined ? String(cat.label).trim() : 'AISLE';
+                let mainVal = cat.value !== undefined ? String(cat.value).trim() : '';
+
+                const isLongVal = mainVal.length >= 4;
+                const valSizeClass = isLongVal ? 'text-lg sm:text-xl' : 'text-xl sm:text-2xl';
+                const isBoltBins = topLabel.toUpperCase() === 'BOLT' && mainVal.toUpperCase() === 'BINS';
+
+                const iconStageMarkup = art2
+                    ? `<div class="${cat.icon === 'milwaukee' ? 'w-[74px] sm:w-[84px]' : 'w-[58px] sm:w-[66px]'} h-[66px] sm:h-[74px] flex items-center justify-center shrink-0">${art.svg}</div>
+                       <div class="${cat.icon2 === 'milwaukee' ? 'w-[74px] sm:w-[84px]' : 'w-[58px] sm:w-[66px]'} h-[66px] sm:h-[74px] flex items-center justify-center shrink-0">${art2.svg}</div>`
+                    : `<div class="w-[78px] h-[74px] sm:w-[90px] sm:h-[84px] flex items-center justify-center shrink-0">${art.svg}</div>`;
+
+                const badgeMarkup = isBoltBins
+                    ? `<span class="font-display font-extrabold text-sm sm:text-base tracking-tight uppercase leading-[0.78]">${escapeHtml(topLabel)}</span>
+                       <span class="font-display font-extrabold text-sm sm:text-base tracking-tight uppercase leading-[0.78] -mt-1">${escapeHtml(mainVal)}</span>`
+                    : `${topLabel ? `<span class="font-mono text-[8.5px] font-bold tracking-[0.12em] uppercase opacity-90 mb-0.5">${escapeHtml(topLabel)}</span>` : ''}
+                       <span class="font-display font-extrabold ${valSizeClass} tracking-tight leading-none">${escapeHtml(mainVal)}</span>`;
+
+                return `
+                    <div class="group directory-card rounded-xl p-1 flex items-center justify-start pl-2.5 sm:pl-3 transition-all shadow-md relative min-h-0 overflow-hidden">
+                        <div class="w-[128px] sm:w-[144px] h-[74px] sm:h-[84px] ${iconColor} group-hover:scale-[1.03] transition-transform duration-200 flex items-center justify-start gap-1 shrink-0">
+                            ${iconStageMarkup}
+                        </div>
+                        <div class="absolute top-1.5 right-1.5 min-w-[44px] sm:min-w-[48px] px-1.5 py-1 rounded-lg border ${badgeStyle} shadow-md flex flex-col items-center justify-center leading-none transition-colors">
+                            ${badgeMarkup}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Screen 2 Renderer (Holiday Deals — Optional Date Range, Upscaled Images, MacDonald "M" Logo Fallback)
+        function renderFeaturedDeal() {
+            const stage = document.getElementById('featured-deal-stage');
+            const counterEl = document.getElementById('deal-counter');
+            const playbackEl = document.getElementById('deal-playback-controls');
+            const progressEl = document.getElementById('deal-progress-bar');
+
+            // Upcoming Sales Override Mode
+            if (dealsState.screen2Mode === 'upcoming') {
+                const up = dealsState.upcoming || {};
+                const cleanImgUrl = (up.imageUrl || '').trim();
+                const heading = (up.heading || 'UPCOMING SALE').trim();
+                const subheading = (up.subheading || '').trim();
+
+                const mediaContent = cleanImgUrl
+                    ? `<img src="${escapeHtml(cleanImgUrl)}" alt="${escapeHtml(heading)}" class="w-full h-full object-contain rounded-2xl" style="min-width: 85%; min-height: 85%;" onerror="this.style.display='none'; this.parentElement.classList.remove('bg-white', 'p-3'); this.parentElement.classList.add('bg-holiday-850', 'p-8'); this.nextElementSibling.classList.remove('hidden');">
+                       <div class="hidden w-full h-full flex items-center justify-center">${MACDONALD_M_LOGO_SVG}</div>`
+                    : MACDONALD_M_LOGO_SVG;
+
+                stage.innerHTML = `
+                    <div class="animate-deal-enter flex-1 flex flex-col items-center justify-center text-center gap-7 py-2">
+                        <div class="bg-amber-400 text-holiday-950 px-7 py-2.5 rounded-full font-display font-extrabold text-2xl sm:text-3xl tracking-[0.14em] uppercase shadow-xl">
+                            COMING SOON
+                        </div>
+
+                        <div class="w-64 h-64 sm:w-80 sm:h-80 rounded-3xl ${cleanImgUrl ? 'bg-white p-3' : 'bg-holiday-850 p-8'} border-2 border-amber-500/45 flex items-center justify-center shadow-2xl shrink-0 relative overflow-hidden">
+                            ${mediaContent}
+                        </div>
+
+                        <div class="space-y-3 max-w-lg px-2">
+                            <h3 class="font-display font-extrabold text-4xl sm:text-5xl text-white leading-[1.04] uppercase tracking-tight">
+                                ${escapeHtml(heading)}
+                            </h3>
+                            ${subheading ? `<p class="text-base sm:text-xl font-medium text-amber-200/95 leading-snug">${escapeHtml(subheading)}</p>` : ''}
+                        </div>
+                    </div>
+                `;
+
+                if (counterEl) counterEl.textContent = 'COMING SOON';
+                if (playbackEl) playbackEl.classList.add('hidden');
+                if (progressEl) progressEl.style.width = '100%';
+                return;
+            }
+
+            if (playbackEl) playbackEl.classList.remove('hidden');
+
+            if (!dealsState.deals.length) {
+                stage.innerHTML = `<div class="m-auto text-center text-slate-300">No active holiday deals. Open "Manage Holiday Deals" to add promotions.</div>`;
+                return;
+            }
+
+            if (currentDealIndex >= dealsState.deals.length) currentDealIndex = 0;
+            const deal = dealsState.deals[currentDealIndex];
+
+            const badgeColors = {
+                crimson: 'bg-holiday-crimson text-white border border-amber-300/40',
+                gold: 'bg-amber-400 text-holiday-950',
+                emerald: 'bg-holiday-emerald text-holiday-950'
+            };
+            const badgeClass = badgeColors[deal.accent] || badgeColors.crimson;
+            const cleanImgUrl = (deal.imageUrl || '').trim();
+            const cleanOrigPrice = (deal.origPrice || '').trim();
+            const cleanValidDates = (deal.validDates || '').trim();
+            const cleanBrand = (deal.brand || '').trim();
+            const cleanSku = (deal.sku || '').trim();
+            const eyebrowText = cleanBrand && cleanSku
+                ? `${cleanBrand} • ${cleanSku}`
+                : (cleanBrand || cleanSku);
+
+            const mediaContent = cleanImgUrl
+                ? `<img src="${escapeHtml(cleanImgUrl)}" alt="${escapeHtml(deal.title)}" class="w-full h-full object-contain rounded-2xl scale-105" style="min-width: 82%; min-height: 82%;" onerror="this.style.display='none'; this.parentElement.classList.remove('bg-white', 'p-2.5'); this.parentElement.classList.add('bg-holiday-850', 'p-5'); this.nextElementSibling.classList.remove('hidden');">
+                   <div class="hidden w-full h-full flex items-center justify-center">${MACDONALD_M_LOGO_SVG}</div>`
+                : MACDONALD_M_LOGO_SVG;
+
+            stage.innerHTML = `
+                <div key="${deal.id}" class="animate-deal-enter flex-1 flex flex-col items-center justify-between text-center gap-4">
+                    <!-- Top Festive Promo Badge -->
+                    <div class="${badgeClass} px-6 py-2 rounded-full font-display font-extrabold text-2xl sm:text-3xl tracking-wider uppercase shadow-lg">
+                        ${escapeHtml(deal.badge)}
+                    </div>
+
+                    <!-- Upscaled Product Photo (Website URL) or MacDonald "M" Logo Fallback -->
+                    <div class="w-48 h-48 sm:w-56 sm:h-56 rounded-3xl ${cleanImgUrl ? 'bg-white p-2.5' : 'bg-holiday-850 p-5'} border border-amber-500/35 flex items-center justify-center shadow-inner my-0.5 shrink-0 relative overflow-hidden">
+                        ${mediaContent}
+                    </div>
+
+                    <!-- Brand & SKU Eyebrow, Title & 1-Line Detail -->
+                    <div class="space-y-1.5 max-w-md">
+                        ${eyebrowText ? `<div class="font-mono text-xs sm:text-sm font-bold tracking-[0.2em] text-amber-400 uppercase">${escapeHtml(eyebrowText)}</div>` : ''}
+                        <h3 class="font-display font-extrabold text-2xl sm:text-[31px] text-white leading-[1.08] uppercase">
+                            ${escapeHtml(deal.title)}
+                        </h3>
+                        <p class="text-xs sm:text-sm text-slate-300 leading-snug pt-0.5">
+                            ${escapeHtml(deal.desc)}
+                        </p>
+                    </div>
+
+                    <!-- High-Impact Price Block + Optional Sale Valid Date Range + Fixed Disclaimer -->
+                    <div class="w-full deal-price-box rounded-2xl py-3.5 px-6 flex flex-col items-center justify-center gap-1">
+                        <div class="flex items-baseline justify-center gap-4">
+                            <div class="font-display font-extrabold text-5xl sm:text-6xl text-white tracking-tight leading-none">
+                                <span class="text-2xl sm:text-3xl deal-price-currency align-top mr-0.5">$</span>${escapeHtml(deal.salePrice)}
+                            </div>
+                            ${cleanOrigPrice ? `<div class="font-mono text-xl sm:text-2xl text-slate-400 line-through decoration-red-500 decoration-2">$${escapeHtml(cleanOrigPrice)}</div>` : ''}
+                        </div>
+                        ${cleanValidDates ? `<div class="font-mono text-xs sm:text-[13px] font-semibold tracking-wider text-amber-300/95 uppercase pt-0.5">${escapeHtml(cleanValidDates)}</div>` : ''}
+                        <div class="text-xs italic text-slate-300/90 tracking-wide">While supplies last</div>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('deal-counter').textContent = `${currentDealIndex + 1} / ${dealsState.deals.length}`;
+        }
+
+        // ==========================================
+        // 4. SLIDESHOW TIMER & CONTROLS
+        // ==========================================
+        function startSlideTimer() {
+            if (timerTick) clearInterval(timerTick);
+            const stepMs = 100;
+            timerTick = setInterval(() => {
+                if (!isAutoplay || dealsState.screen2Mode === 'upcoming' || dealsState.deals.length <= 1) return;
+                const totalMs = dealsState.slideIntervalSec * 1000;
+                progressPercent += (stepMs / totalMs) * 100;
+                if (progressPercent >= 100) {
+                    progressPercent = 0;
+                    nextDeal();
+                }
+                document.getElementById('deal-progress-bar').style.width = `${progressPercent}%`;
+            }, stepMs);
+        }
+
+        function nextDeal() {
+            if (!dealsState.deals.length) return;
+            currentDealIndex = (currentDealIndex + 1) % dealsState.deals.length;
+            progressPercent = 0;
+            document.getElementById('deal-progress-bar').style.width = '0%';
+            renderFeaturedDeal();
+        }
+
+        function prevDeal() {
+            if (!dealsState.deals.length) return;
+            currentDealIndex = (currentDealIndex - 1 + dealsState.deals.length) % dealsState.deals.length;
+            progressPercent = 0;
+            document.getElementById('deal-progress-bar').style.width = '0%';
+            renderFeaturedDeal();
+        }
+
+        function goToDeal(idx) {
+            currentDealIndex = idx;
+            progressPercent = 0;
+            document.getElementById('deal-progress-bar').style.width = '0%';
+            renderFeaturedDeal();
+        }
+
+        function toggleAutoplay() {
+            isAutoplay = !isAutoplay;
+            document.getElementById('icon-pause').classList.toggle('hidden', !isAutoplay);
+            document.getElementById('icon-play').classList.toggle('hidden', isAutoplay);
+        }
+
+        // ==========================================
+        // 5. VIEW MODE & FULLSCREEN SWITCHING
+        // ==========================================
+        function setViewMode(mode) {
+            const s1 = document.getElementById('screen-1');
+            const s2 = document.getElementById('screen-2');
+            // Update button styling
+            document.querySelectorAll('.view-mode-btn').forEach(btn => {
+                btn.classList.remove('bg-holiday-crimson', 'text-white', 'shadow');
+                btn.classList.add('text-slate-300', 'hover:text-white');
+            });
+            const activeBtn = document.getElementById(`btn-mode-${mode}`);
+            activeBtn.classList.add('bg-holiday-crimson', 'text-white', 'shadow');
+            activeBtn.classList.remove('text-slate-300', 'hover:text-white');
+
+            if (mode === 'dual') {
+                s1.classList.remove('hidden', 'single-active');
+                s2.classList.remove('hidden', 'single-active');
+            } else if (mode === 'screen1') {
+                s1.classList.remove('hidden');
+                s1.classList.add('single-active');
+                s2.classList.add('hidden');
+                s2.classList.remove('single-active');
+            } else if (mode === 'screen2') {
+                s1.classList.add('hidden');
+                s1.classList.remove('single-active');
+                s2.classList.remove('hidden');
+                s2.classList.add('single-active');
+            }
+        }
+
+        function toggleBrowserFullscreen() {
+            const bar = document.getElementById('control-bar');
+            if (!document.fullscreenElement && !document.body.classList.contains('kiosk-fullscreen')) {
+                document.body.classList.add('kiosk-fullscreen');
+                if (bar) bar.classList.remove('bar-visible');
+                if (document.documentElement.requestFullscreen) {
+                    document.documentElement.requestFullscreen().catch(() => {
+                        showToast('Kiosk layout active — move cursor to top edge to show controls.');
+                    });
+                }
+            } else {
+                document.body.classList.remove('kiosk-fullscreen');
+                if (bar) bar.classList.remove('bar-visible');
+                if (document.fullscreenElement && document.exitFullscreen) {
+                    document.exitFullscreen();
+                }
+            }
+        }
+
+        document.addEventListener('fullscreenchange', () => {
+            if (!document.fullscreenElement) {
+                document.body.classList.remove('kiosk-fullscreen');
+                const bar = document.getElementById('control-bar');
+                if (bar) bar.classList.remove('bar-visible');
+            }
+        });
+
+        document.addEventListener('mousemove', (e) => {
+            if (!document.body.classList.contains('kiosk-fullscreen')) return;
+            const bar = document.getElementById('control-bar');
+            if (!bar) return;
+            if (e.clientY <= 18 || (bar.classList.contains('bar-visible') && e.clientY <= 64)) {
+                bar.classList.add('bar-visible');
+            } else {
+                bar.classList.remove('bar-visible');
+            }
+        });
+
+        // ==========================================
+        // 6. ADMIN DRAWER & LIVE EDITING (IN-MEMORY)
+        // ==========================================
+        function toggleAdminDrawer() {
+            const drawer = document.getElementById('admin-drawer');
+            const backdrop = document.getElementById('admin-backdrop');
+            const isClosed = drawer.classList.contains('translate-x-full');
+
+            if (isClosed) {
+                renderAdminLists();
+                backdrop.classList.remove('hidden');
+                drawer.classList.remove('translate-x-full');
+            } else {
+                drawer.classList.add('translate-x-full');
+                backdrop.classList.add('hidden');
+            }
+        }
+
+        function renderAdminLists() {
+            // 1. Deals list (Screen 2)
+            const dealsList = document.getElementById('admin-deals-list');
+
+            dealsList.innerHTML = dealsState.deals.map((d, idx) => `
+                <div class="bg-holiday-850 border border-holiday-700 p-3.5 rounded-xl space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <span class="px-2 py-0.5 rounded bg-holiday-950 border border-holiday-700 font-mono text-[10px] font-bold text-slate-300">#${idx + 1}</span>
+                            <input type="text" value="${escapeHtml(d.badge)}" onchange="updateDeal(${idx}, 'badge', this.value.toUpperCase())" aria-label="Promo Badge" class="w-28 px-2 py-0.5 rounded bg-red-600/25 border border-red-500/40 text-amber-300 font-mono text-xs font-bold uppercase focus:outline-none focus:border-amber-500">
+                        </div>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button type="button" onclick="goToDeal(${idx}); showToast('Previewing deal #${idx + 1} on Screen 2')" class="px-2.5 py-1 rounded-lg bg-holiday-800 hover:bg-amber-500 hover:text-black text-xs font-semibold transition">
+                                Preview
+                            </button>
+                            <button type="button" onclick="deleteDeal(${d.id})" title="Delete Deal" class="p-1.5 rounded-lg bg-holiday-800 hover:bg-red-500/20 hover:text-red-400 text-slate-300 transition">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-[10px] font-mono uppercase text-slate-400 mb-0.5">Product Title</label>
+                        <input type="text" value="${escapeHtml(d.title)}" onchange="updateDeal(${idx}, 'title', this.value)" class="w-full px-2.5 py-1.5 rounded-lg bg-holiday-950 border border-holiday-700 text-xs font-semibold text-white focus:outline-none focus:border-amber-500">
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <div>
+                            <label class="block text-[10px] font-mono uppercase text-slate-400 mb-0.5">Brand</label>
+                            <input type="text" value="${escapeHtml(d.brand || '')}" onchange="updateDeal(${idx}, 'brand', this.value.toUpperCase())" class="w-full px-2.5 py-1.5 rounded-lg bg-holiday-950 border border-holiday-700 text-xs font-mono text-amber-300 uppercase focus:outline-none focus:border-amber-500">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-mono uppercase text-slate-400 mb-0.5">SKU</label>
+                            <input type="text" value="${escapeHtml(d.sku || '')}" onchange="updateDeal(${idx}, 'sku', this.value.toUpperCase())" class="w-full px-2.5 py-1.5 rounded-lg bg-holiday-950 border border-holiday-700 text-xs font-mono text-amber-300 uppercase focus:outline-none focus:border-amber-500">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-[10px] font-mono uppercase text-slate-400 mb-0.5">Description</label>
+                        <input type="text" value="${escapeHtml(d.desc)}" onchange="updateDeal(${idx}, 'desc', this.value)" class="w-full px-2.5 py-1.5 rounded-lg bg-holiday-950 border border-holiday-700 text-xs text-slate-200 focus:outline-none focus:border-amber-500">
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-2">
+                        <div>
+                            <label class="block text-[10px] font-mono uppercase text-slate-400 mb-0.5">Sale ($)</label>
+                            <input type="text" value="${escapeHtml(d.salePrice)}" onchange="updateDeal(${idx}, 'salePrice', this.value.replace('$','').trim())" class="w-full px-2.5 py-1.5 rounded-lg bg-holiday-950 border border-holiday-700 text-xs font-mono font-bold text-amber-300 focus:outline-none focus:border-amber-500">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-mono uppercase text-slate-400 mb-0.5">Regular ($)</label>
+                            <input type="text" value="${escapeHtml(d.origPrice || '')}" placeholder="Optional" onchange="updateDeal(${idx}, 'origPrice', this.value.replace('$','').trim())" class="w-full px-2.5 py-1.5 rounded-lg bg-holiday-950 border border-holiday-700 text-xs font-mono text-slate-300 focus:outline-none focus:border-amber-500">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-mono uppercase text-slate-400 mb-0.5">Valid Dates (Opt.)</label>
+                            <input type="text" value="${escapeHtml(d.validDates || '')}" placeholder="e.g. Valid 11/27 - 11/30" onchange="updateDeal(${idx}, 'validDates', this.value)" class="w-full px-2.5 py-1.5 rounded-lg bg-holiday-950 border border-holiday-700 text-xs text-slate-200 focus:outline-none focus:border-amber-500">
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-2 pt-0.5">
+                        <span class="text-[11px] font-mono text-slate-400 shrink-0">IMG URL:</span>
+                        <input type="url" value="${escapeHtml(d.imageUrl || '')}" placeholder="https://yourwebsite.com/images/product.jpg (blank = M logo)" onchange="updateDeal(${idx}, 'imageUrl', this.value)" class="flex-1 px-2.5 py-1 rounded-lg bg-holiday-950 border border-holiday-700 text-xs text-slate-200 focus:outline-none focus:border-amber-500">
+                    </div>
+                </div>
+            `).join('');
+
+            document.getElementById('setting-interval').value = dealsState.slideIntervalSec;
+            document.getElementById('interval-val').textContent = `${dealsState.slideIntervalSec}s`;
+
+            // Sync Upcoming Sales Mode controls
+            const isUpcoming = dealsState.screen2Mode === 'upcoming';
+            const toggleBtn = document.getElementById('btn-upcoming-toggle');
+            if (toggleBtn) {
+                toggleBtn.textContent = isUpcoming ? 'Mode: Upcoming Sales (ON)' : 'Mode: Live Slideshow';
+                toggleBtn.classList.toggle('bg-amber-400', isUpcoming);
+                toggleBtn.classList.toggle('text-holiday-950', isUpcoming);
+                toggleBtn.classList.toggle('bg-holiday-950', !isUpcoming);
+                toggleBtn.classList.toggle('text-amber-300', !isUpcoming);
+            }
+            const upHeading = document.getElementById('upcoming-heading-input');
+            const upSub = document.getElementById('upcoming-subheading-input');
+            const upImg = document.getElementById('upcoming-image-input');
+            if (upHeading) upHeading.value = dealsState.upcoming.heading || '';
+            if (upSub) upSub.value = dealsState.upcoming.subheading || '';
+            if (upImg) upImg.value = dealsState.upcoming.imageUrl || '';
+        }
+
+        function toggleUpcomingSalesMode() {
+            dealsState.screen2Mode = dealsState.screen2Mode === 'upcoming' ? 'slideshow' : 'upcoming';
+            progressPercent = 0;
+            renderStoreHeader();
+            renderFeaturedDeal();
+            renderAdminLists();
+            showToast(dealsState.screen2Mode === 'upcoming' ? 'Screen 2 set to Upcoming Sales mode' : 'Screen 2 resumed Live Slideshow');
+        }
+
+        function updateUpcomingSales() {
+            const upHeading = document.getElementById('upcoming-heading-input');
+            const upSub = document.getElementById('upcoming-subheading-input');
+            const upImg = document.getElementById('upcoming-image-input');
+            if (!upHeading || !upSub || !upImg) return;
+            dealsState.upcoming = {
+                heading: upHeading.value,
+                subheading: upSub.value,
+                imageUrl: upImg.value
+            };
+            if (dealsState.screen2Mode === 'upcoming') {
+                renderFeaturedDeal();
+            }
+        }
+
+        function handleSpreadsheetUpload(e) {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                document.getElementById('bulk-paste-input').value = ev.target.result || '';
+                previewBulkPaste();
+                showToast(`Loaded "${file.name}" — choose Append or Replace`);
+            };
+            reader.readAsText(file);
+            e.target.value = '';
+        }
+
+        function applyBulkDeals(mode) {
+            if (!parsedBulkDeals.length) {
+                showToast('Paste rows or upload a spreadsheet first.');
+                return;
+            }
+            if (mode === 'replace') {
+                dealsState.deals = parsedBulkDeals.map((d, i) => ({ ...d, id: Date.now() + i }));
+            } else {
+                const appended = parsedBulkDeals.map((d, i) => ({ ...d, id: Date.now() + i }));
+                dealsState.deals = [...dealsState.deals, ...appended];
+            }
+            currentDealIndex = 0;
+            progressPercent = 0;
+            document.getElementById('deal-progress-bar').style.width = '0%';
+            document.getElementById('bulk-paste-input').value = '';
+            document.getElementById('bulk-preview-bar').classList.add('hidden');
+            const importedCount = parsedBulkDeals.length;
+            parsedBulkDeals = [];
+            renderFeaturedDeal();
+            renderAdminLists();
+            showToast(`${mode === 'replace' ? 'Replaced with' : 'Added'} ${importedCount} items on Screen 2!`);
+        }
+
+        function downloadSampleCsv() {
+            const csvContent = [
+                'Product Title,Brand,SKU,Sale Price,Regular Price,Badge,Valid Dates,Image URL,Description',
+                '"14"" Steel Cutting Evolution Chop Saw & Stand","EVOLUTION","EVOS14MCS+EVO1330001","1250.00","1349.99","SAVE $99.99","Valid 11/27 - 11/30","https://www.trick-tools.com/common/images/products/large/s14mcs_combo.jpg","Includes 0-45° mitering saw, blade & stand (Bundle Only)."',
+                '"Truper 6 CF Professional Steel Wheelbarrow P6","TRUPER","DIB702312","115.00","149.99","","Valid 11/27 - 11/30","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQT8_HJ9r6LNYZomOvUES0gdc5XfbJXY0_C4_rVId8EsFbGLcuOqTi1yko&s=10","Heavy-gauge 6 cubic foot steel tray with contractor handles."'
+            ].join('\n');
+
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'macdonald_signage_deals_template.csv';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+            showToast('Downloaded sample CSV template');
+        }
+
+        // ==========================================
+        // 7. TOAST UTILITIES & INIT
+        // ==========================================
+        let toastTimeout = null;
+        function showToast(msg) {
+            const toast = document.getElementById('toast-msg');
+            document.getElementById('toast-text').textContent = msg;
+            toast.classList.remove('opacity-0');
+            if (toastTimeout) clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('opacity-0');
+            }, 2600);
+        }
+
+        function renderAll() {
+            renderStoreHeader();
+            renderCategories();
+            renderFeaturedDeal();
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderSeasonalEffects();
+            renderAll();
+            startSlideTimer();
+        });
+    </script>
+</body>
+</html>
