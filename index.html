@@ -583,7 +583,7 @@
         <div class="px-6 py-4 bg-holiday-850 border-b border-holiday-700 flex items-center justify-between">
             <div>
                 <h3 class="font-display font-bold text-2xl uppercase tracking-wide text-white">Featured Deals Manager</h3>
-                <p class="text-xs text-slate-300">Manage Screen 2 rotation items, bulk imports, and slide timing.</p>
+                <p class="text-xs text-slate-300">Manage Upcoming Sales, slide timing, and active deals live in this window.</p>
             </div>
             <button onclick="toggleAdminDrawer()" class="p-2 rounded-xl bg-holiday-800 hover:bg-holiday-700 text-slate-300 hover:text-white transition">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
@@ -631,88 +631,16 @@
                     <input type="range" id="setting-interval" min="3" max="20" value="7" oninput="updateSlideInterval(this.value)" class="w-44 accent-amber-500">
                 </div>
 
-                <!-- Bulk Import Spreadsheet / Paste List Card -->
-                <div class="bg-holiday-850 p-4 rounded-xl border border-emerald-500/40 space-y-3">
-                    <div class="flex flex-wrap items-center justify-between gap-2">
-                        <div>
-                            <h4 class="font-display font-bold uppercase text-base text-emerald-400 tracking-wide">Bulk Import Spreadsheet / Paste List</h4>
-                            <p class="text-[11px] text-slate-300">Upload a CSV/TSV file or paste rows directly from Excel or Google Sheets.</p>
-                        </div>
-                        <div class="flex items-center gap-1.5">
-                            <button type="button" onclick="downloadSampleCsv()" class="px-2.5 py-1.5 rounded-lg bg-holiday-950 hover:bg-holiday-800 border border-holiday-700 text-[11px] font-semibold text-amber-300 transition" title="Download a ready-to-fill CSV template">
-                                Sample CSV
-                            </button>
-                            <label class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold cursor-pointer transition shadow">
-                                Upload CSV / TSV
-                                <input type="file" id="bulk-file-input" accept=".csv,.tsv,.txt" onchange="handleSpreadsheetUpload(event)" class="hidden">
-                            </label>
-                        </div>
+                <!-- Connected Google Sheet Sync Control -->
+                <div class="bg-holiday-850 px-4 py-3 rounded-xl border border-emerald-500/40 flex items-center justify-between gap-3">
+                    <div class="min-w-0">
+                        <div class="text-xs font-semibold text-emerald-300">Connected Google Sheet</div>
+                        <div id="sheet-sync-status" class="text-[11px] text-slate-400 truncate">Auto-syncs on load &amp; every 5 min</div>
                     </div>
-
-                    <div>
-                        <textarea id="bulk-paste-input" rows="4" oninput="previewBulkPaste()" placeholder="Paste spreadsheet rows here (Tab or Comma separated):&#10;Product Title | Brand | SKU | Sale Price | Regular Price | Badge | Valid Dates | Image URL | Description&#10;14&quot; Evolution Chop Saw | EVOLUTION | EVOS14MCS | 1250.00 | 1349.99 | SAVE $99.99 | Valid 11/27 - 11/30 | https://... | Includes blade & stand" class="w-full px-3 py-2 rounded-lg bg-holiday-950 border border-holiday-700 text-xs font-mono text-slate-200 placeholder:text-slate-500 focus:outline-none focus:border-emerald-400"></textarea>
-                    </div>
-
-                    <div id="bulk-preview-bar" class="hidden flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-holiday-700/80">
-                        <span id="bulk-preview-count" class="text-xs font-mono font-bold text-emerald-300">0 items ready</span>
-                        <div class="flex items-center gap-2">
-                            <button type="button" onclick="applyBulkDeals('append')" class="px-3 py-1.5 rounded-lg bg-holiday-800 hover:bg-holiday-700 border border-holiday-600 text-xs font-semibold text-white transition">
-                                + Append to List
-                            </button>
-                            <button type="button" onclick="applyBulkDeals('replace')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-bold text-white transition shadow">
-                                Replace All Deals
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Add New Deal Card -->
-                <form id="add-deal-form" onsubmit="handleAddDeal(event)" class="bg-holiday-850 p-4 rounded-xl border border-holiday-700 space-y-3">
-                    <div class="flex items-center justify-between">
-                        <h4 class="font-display font-bold uppercase text-base text-amber-400 tracking-wide">+ Add Single Sale Item</h4>
-                    </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <div class="sm:col-span-2">
-                            <label class="block text-xs text-slate-300 mb-1">Product Title</label>
-                            <input type="text" id="new-deal-title" required placeholder="e.g. 14&quot; Steel Cutting Evolution Chop Saw" class="w-full px-3 py-2 rounded-lg bg-holiday-950 border border-holiday-700 text-sm text-white focus:outline-none focus:border-amber-500">
-                        </div>
-                        <div>
-                            <label class="block text-xs text-slate-300 mb-1">Brand</label>
-                            <input type="text" id="new-deal-brand" required placeholder="e.g. EVOLUTION" class="w-full px-3 py-2 rounded-lg bg-holiday-950 border border-holiday-700 text-sm uppercase text-white focus:outline-none focus:border-amber-500">
-                        </div>
-                        <div>
-                            <label class="block text-xs text-slate-300 mb-1">SKU</label>
-                            <input type="text" id="new-deal-sku" placeholder="e.g. EVOS14MCS+EVO1330001" class="w-full px-3 py-2 rounded-lg bg-holiday-950 border border-holiday-700 text-sm font-mono uppercase text-white focus:outline-none focus:border-amber-500">
-                        </div>
-                        <div>
-                            <label class="block text-xs text-slate-300 mb-1">Sale Price ($)</label>
-                            <input type="text" id="new-deal-sale" required placeholder="1,250.00" class="w-full px-3 py-2 rounded-lg bg-holiday-950 border border-holiday-700 text-sm font-mono text-white focus:outline-none focus:border-amber-500">
-                        </div>
-                        <div>
-                            <label class="block text-xs text-slate-300 mb-1">Regular Price ($)</label>
-                            <input type="text" id="new-deal-orig" placeholder="1,349.99 (Optional)" class="w-full px-3 py-2 rounded-lg bg-holiday-950 border border-holiday-700 text-sm font-mono text-white focus:outline-none focus:border-amber-500">
-                        </div>
-                        <div>
-                            <label class="block text-xs text-slate-300 mb-1">Promo Badge</label>
-                            <input type="text" id="new-deal-badge" required placeholder="SAVE $99.99" class="w-full px-3 py-2 rounded-lg bg-holiday-950 border border-holiday-700 text-sm font-mono uppercase text-white focus:outline-none focus:border-amber-500">
-                        </div>
-                        <div>
-                            <label class="block text-xs text-slate-300 mb-1">Sale Valid Date Range (Optional)</label>
-                            <input type="text" id="new-deal-dates" placeholder="e.g. Valid 11/27 - 11/30" class="w-full px-3 py-2 rounded-lg bg-holiday-950 border border-holiday-700 text-sm text-white focus:outline-none focus:border-amber-500">
-                        </div>
-                        <div class="sm:col-span-2">
-                            <label class="block text-xs text-slate-300 mb-1">Product Image URL (Optional — blank uses MacDonald "M" logo)</label>
-                            <input type="url" id="new-deal-image" placeholder="https://yourwebsite.com/images/product.jpg" class="w-full px-3 py-2 rounded-lg bg-holiday-950 border border-holiday-700 text-sm text-white focus:outline-none focus:border-amber-500">
-                        </div>
-                        <div class="sm:col-span-2">
-                            <label class="block text-xs text-slate-300 mb-1">Description</label>
-                            <input type="text" id="new-deal-desc" placeholder="Brief 1-line product summary" class="w-full px-3 py-2 rounded-lg bg-holiday-950 border border-holiday-700 text-sm text-white focus:outline-none focus:border-amber-500">
-                        </div>
-                    </div>
-                    <button type="submit" class="w-full py-2.5 rounded-xl bg-holiday-crimson hover:opacity-90 text-white font-bold text-sm transition shadow">
-                        Add Item to Rotation
+                    <button type="button" onclick="syncFromGoogleSheet(true)" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition shrink-0">
+                        Sync Sheet Now
                     </button>
-                </form>
+                </div>
 
                 <!-- Active Deals List -->
                 <div class="space-y-3">
@@ -1626,6 +1554,7 @@
         let dealsState = {
             promoHeading: "HOLIDAY WORKSHOP DEALS",
             slideIntervalSec: 7,
+            googleSheetCsvUrl: "https://docs.google.com/spreadsheets/d/1YXu8I7v2B1Ao0oKg-BvBXMsxhDZfwT0outvIqTOonzU/export?format=csv&gid=299012704",
             deals: JSON.parse(JSON.stringify(DEALS_DEFAULT)),
             screen2Mode: "slideshow", // "slideshow" | "upcoming"
             upcoming: {
@@ -2172,59 +2101,140 @@
             }
         }
 
-        function handleSpreadsheetUpload(e) {
-            const file = e.target.files && e.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = (ev) => {
-                document.getElementById('bulk-paste-input').value = ev.target.result || '';
-                previewBulkPaste();
-                showToast(`Loaded "${file.name}" — choose Append or Replace`);
-            };
-            reader.readAsText(file);
-            e.target.value = '';
+        // ==========================================
+        // 6B. LIVE GOOGLE SHEET CSV SYNC
+        // ==========================================
+        function parseCsvRows(csvText) {
+            const rows = [];
+            let row = [];
+            let field = '';
+            let inQuotes = false;
+
+            for (let i = 0; i < csvText.length; i++) {
+                const c = csvText[i];
+                const next = csvText[i + 1];
+                if (inQuotes) {
+                    if (c === '"' && next === '"') {
+                        field += '"';
+                        i++;
+                    } else if (c === '"') {
+                        inQuotes = false;
+                    } else {
+                        field += c;
+                    }
+                } else {
+                    if (c === '"') {
+                        inQuotes = true;
+                    } else if (c === ',') {
+                        row.push(field.trim());
+                        field = '';
+                    } else if (c === '\r' && next === '\n') {
+                        row.push(field.trim());
+                        rows.push(row);
+                        row = [];
+                        field = '';
+                        i++;
+                    } else if (c === '\n' || c === '\r') {
+                        row.push(field.trim());
+                        rows.push(row);
+                        row = [];
+                        field = '';
+                    } else {
+                        field += c;
+                    }
+                }
+            }
+            if (field.length > 0 || row.length > 0) {
+                row.push(field.trim());
+                rows.push(row);
+            }
+            return rows.filter(r => r.some(cell => cell.trim() !== ''));
         }
 
-        function applyBulkDeals(mode) {
-            if (!parsedBulkDeals.length) {
-                showToast('Paste rows or upload a spreadsheet first.');
-                return;
-            }
-            if (mode === 'replace') {
-                dealsState.deals = parsedBulkDeals.map((d, i) => ({ ...d, id: Date.now() + i }));
-            } else {
-                const appended = parsedBulkDeals.map((d, i) => ({ ...d, id: Date.now() + i }));
-                dealsState.deals = [...dealsState.deals, ...appended];
-            }
-            currentDealIndex = 0;
-            progressPercent = 0;
-            document.getElementById('deal-progress-bar').style.width = '0%';
-            document.getElementById('bulk-paste-input').value = '';
-            document.getElementById('bulk-preview-bar').classList.add('hidden');
-            const importedCount = parsedBulkDeals.length;
-            parsedBulkDeals = [];
-            renderFeaturedDeal();
-            renderAdminLists();
-            showToast(`${mode === 'replace' ? 'Replaced with' : 'Added'} ${importedCount} items on Screen 2!`);
+        function mapSheetRowsToDeals(rows) {
+            if (!rows.length) return [];
+            const header = rows[0].map(h => h.toLowerCase().trim());
+            const findIdx = (keywords) => header.findIndex(h => keywords.some(k => h.includes(k)));
+
+            const idxTitle = findIdx(['title', 'product', 'item', 'name']);
+            const idxBrand = findIdx(['brand']);
+            const idxSku = findIdx(['sku', 'code', 'part']);
+            const idxSale = findIdx(['sale', 'promo price']);
+            const idxOrig = findIdx(['regular', 'list', 'orig', 'msrp']);
+            const idxBadge = findIdx(['badge', 'save']);
+            const idxValid = findIdx(['valid', 'date']);
+            const idxImg = findIdx(['image', 'img', 'photo', 'url']);
+            const idxDesc = findIdx(['desc', 'detail', 'note']);
+
+            const accents = ['crimson', 'gold', 'emerald'];
+            const startRow = (idxTitle !== -1 || idxSale !== -1) ? 1 : 0;
+
+            return rows.slice(startRow).map((r, i) => {
+                const title = (idxTitle !== -1 ? r[idxTitle] : r[0]) || '';
+                const brand = (idxBrand !== -1 ? r[idxBrand] : r[1]) || '';
+                const sku = (idxSku !== -1 ? r[idxSku] : r[2]) || '';
+                const saleRaw = (idxSale !== -1 ? r[idxSale] : r[3]) || '';
+                const origRaw = (idxOrig !== -1 ? r[idxOrig] : r[4]) || '';
+                let badge = (idxBadge !== -1 ? r[idxBadge] : r[5]) || '';
+                const validDates = (idxValid !== -1 ? r[idxValid] : r[6]) || '';
+                const imageUrl = (idxImg !== -1 ? r[idxImg] : r[7]) || '';
+                const desc = (idxDesc !== -1 ? r[idxDesc] : r[8]) || '';
+
+                const salePrice = String(saleRaw).replace(/[$,]/g, '').trim();
+                const origPrice = String(origRaw).replace(/[$,]/g, '').trim();
+
+                if (!badge && salePrice && origPrice) {
+                    const diff = parseFloat(origPrice) - parseFloat(salePrice);
+                    if (!isNaN(diff) && diff > 0) {
+                        badge = `SAVE $${diff.toFixed(2)}`;
+                    }
+                }
+
+                return {
+                    id: 1000 + i,
+                    badge: (badge || 'SPECIAL').toUpperCase(),
+                    brand: brand.toUpperCase(),
+                    sku: sku.toUpperCase(),
+                    title,
+                    desc,
+                    salePrice,
+                    origPrice,
+                    validDates,
+                    imageUrl,
+                    accent: accents[i % accents.length]
+                };
+            }).filter(d => d.title.trim() !== '');
         }
 
-        function downloadSampleCsv() {
-            const csvContent = [
-                'Product Title,Brand,SKU,Sale Price,Regular Price,Badge,Valid Dates,Image URL,Description',
-                '"14"" Steel Cutting Evolution Chop Saw & Stand","EVOLUTION","EVOS14MCS+EVO1330001","1250.00","1349.99","SAVE $99.99","Valid 11/27 - 11/30","https://www.trick-tools.com/common/images/products/large/s14mcs_combo.jpg","Includes 0-45° mitering saw, blade & stand (Bundle Only)."',
-                '"Truper 6 CF Professional Steel Wheelbarrow P6","TRUPER","DIB702312","115.00","149.99","","Valid 11/27 - 11/30","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQT8_HJ9r6LNYZomOvUES0gdc5XfbJXY0_C4_rVId8EsFbGLcuOqTi1yko&s=10","Heavy-gauge 6 cubic foot steel tray with contractor handles."'
-            ].join('\n');
+        async function syncFromGoogleSheet(showFeedback = false) {
+            const url = (dealsState.googleSheetCsvUrl || '').trim();
+            const statusEl = document.getElementById('sheet-sync-status');
+            if (!url) return;
 
-            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-            const url = URL.createObjectURL(blob);
-            const link = document.createElement('a');
-            link.href = url;
-            link.download = 'macdonald_signage_deals_template.csv';
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-            URL.revokeObjectURL(url);
-            showToast('Downloaded sample CSV template');
+            try {
+                if (statusEl) statusEl.textContent = 'Syncing from Google Sheet...';
+                const res = await fetch(url, { cache: 'no-store' });
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                const csvText = await res.text();
+                const rows = parseCsvRows(csvText);
+                const parsedDeals = mapSheetRowsToDeals(rows);
+
+                if (parsedDeals.length > 0) {
+                    dealsState.deals = parsedDeals;
+                    if (currentDealIndex >= dealsState.deals.length) currentDealIndex = 0;
+                    renderFeaturedDeal();
+                    renderAdminLists();
+                    const timeStr = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+                    if (statusEl) statusEl.textContent = `Synced ${parsedDeals.length} items at ${timeStr}`;
+                    if (showFeedback) showToast(`Synced ${parsedDeals.length} deals from Google Sheet`);
+                } else {
+                    if (statusEl) statusEl.textContent = 'Sheet loaded, no valid rows found';
+                    if (showFeedback) showToast('No valid rows found in Google Sheet');
+                }
+            } catch (err) {
+                if (statusEl) statusEl.textContent = 'Using built-in deals (check sheet sharing)';
+                if (showFeedback) showToast('Sync failed — make sure the Google Sheet is published/shared');
+            }
         }
 
         // ==========================================
@@ -2251,6 +2261,8 @@
             renderSeasonalEffects();
             renderAll();
             startSlideTimer();
+            syncFromGoogleSheet(false);
+            setInterval(() => syncFromGoogleSheet(false), 5 * 60 * 1000);
         });
     </script>
 </body>
