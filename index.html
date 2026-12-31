@@ -74,44 +74,7 @@
             );
         }
 
-        /* 1. Standard MacDonald Industrial Colorway (Slate-Navy + Safety Orange) */
-        [data-theme="industrial"] {
-            --bg-950: #0a0e14;
-            --bg-900: #0f1620;
-            --bg-850: #172130;
-            --bg-800: #1f2d40;
-            --bg-700: #31445e;
-            --accent-primary: #F37E1C;
-            --accent-primary-dark: #C2590A;
-            --accent-secondary: #FBBF24;
-            --accent-tertiary: #38BDF8;
-            --card-surface: linear-gradient(180deg, #192434 0%, #111924 100%);
-            --card-border: rgba(148, 163, 184, 0.24);
-            --badge-primary-bg: #EA580C;
-            --badge-primary-border: rgba(254, 215, 170, 0.5);
-            --badge-primary-text: #FFFFFF;
-            --badge-alt-bg: #0b1119;
-            --badge-alt-border: rgba(243, 126, 28, 0.55);
-            --badge-alt-text: #FDBA74;
-            --price-box-bg: linear-gradient(180deg, #0b1017 0%, #111924 100%);
-            --price-box-border: rgba(243, 126, 28, 0.42);
-            --price-accent: #F37E1C;
-            --dot-1: rgba(255, 255, 255, 0.04);
-            --dot-2: rgba(243, 126, 28, 0.05);
-            --ribbon-bg: repeating-linear-gradient(
-                -45deg,
-                #F37E1C,
-                #F37E1C 14px,
-                #1E293B 14px,
-                #1E293B 24px,
-                #FBBF24 24px,
-                #FBBF24 30px,
-                #1E293B 30px,
-                #1E293B 40px
-            );
-        }
-
-        /* 2. Spring 50th Anniversary Theme (1976 - 2026) */
+        /* 2. Spring 50th Anniversary Theme (1976 - 2026) — Crisp White Aisle Markers for Contrast */
         [data-theme="spring50"] {
             --bg-950: #07120e;
             --bg-900: #0c1f19;
@@ -124,12 +87,12 @@
             --accent-tertiary: #34D399;
             --card-surface: linear-gradient(180deg, #16362c 0%, #0f241d 100%);
             --card-border: rgba(253, 224, 71, 0.25);
-            --badge-primary-bg: #B45309;
-            --badge-primary-border: rgba(254, 240, 138, 0.55);
-            --badge-primary-text: #FEF9C3;
-            --badge-alt-bg: #081510;
-            --badge-alt-border: rgba(52, 211, 153, 0.45);
-            --badge-alt-text: #A7F3D0;
+            --badge-primary-bg: #FFFFFF;
+            --badge-primary-border: rgba(253, 224, 71, 0.85);
+            --badge-primary-text: #0C1F19;
+            --badge-alt-bg: #F8FAFC;
+            --badge-alt-border: rgba(255, 255, 255, 0.7);
+            --badge-alt-text: #0C1F19;
             --price-box-bg: linear-gradient(180deg, #081510 0%, #0f241d 100%);
             --price-box-border: rgba(253, 224, 71, 0.42);
             --price-accent: #FDE047;
@@ -144,6 +107,43 @@
                 #10B981 22px,
                 #10B981 34px,
                 #FFFFFF 34px,
+                #FFFFFF 38px
+            );
+        }
+
+        /* 2B. Winter 50th Anniversary Theme (1976 - 2026) — Cool Frost Navy, Ice White & Gold */
+        [data-theme="winter50"] {
+            --bg-950: #060d18;
+            --bg-900: #0b192c;
+            --bg-850: #122640;
+            --bg-800: #1a3659;
+            --bg-700: #2b4f7d;
+            --accent-primary: #38BDF8;
+            --accent-primary-dark: #0284C7;
+            --accent-secondary: #FDE047;
+            --accent-tertiary: #E0F2FE;
+            --card-surface: linear-gradient(180deg, #142b47 0%, #0d1d33 100%);
+            --card-border: rgba(186, 230, 253, 0.28);
+            --badge-primary-bg: #FFFFFF;
+            --badge-primary-border: rgba(253, 224, 71, 0.9);
+            --badge-primary-text: #0B192C;
+            --badge-alt-bg: #E0F2FE;
+            --badge-alt-border: rgba(255, 255, 255, 0.85);
+            --badge-alt-text: #0B192C;
+            --price-box-bg: linear-gradient(180deg, #071220 0%, #0d1d33 100%);
+            --price-box-border: rgba(186, 230, 253, 0.42);
+            --price-accent: #FDE047;
+            --dot-1: rgba(186, 230, 253, 0.06);
+            --dot-2: rgba(253, 224, 71, 0.05);
+            --ribbon-bg: repeating-linear-gradient(
+                -45deg,
+                #0284C7,
+                #0284C7 14px,
+                #E0F2FE 14px,
+                #E0F2FE 22px,
+                #F59E0B 22px,
+                #F59E0B 32px,
+                #FFFFFF 32px,
                 #FFFFFF 38px
             );
         }
@@ -265,7 +265,7 @@
         /* Strict 9:16 Vertical Portrait Screen Frame */
         .vertical-screen {
             aspect-ratio: 9 / 16;
-            height: min(calc(100vh - 5.25rem), 1120px);
+            height: min(calc(100vh - 4.75rem), 1200px);
             width: auto;
             max-width: 100%;
         }
@@ -279,7 +279,10 @@
         }
         body.kiosk-fullscreen .vertical-screen {
             height: 100vh;
+            width: 100vw;
             max-height: 100vh;
+            max-width: 100vw;
+            aspect-ratio: auto;
             border-radius: 0;
             border-width: 0;
         }
@@ -456,6 +459,7 @@
                 <select id="theme-selector" onchange="setSeasonTheme(this.value)" aria-label="Seasonal Theme" class="bg-transparent text-xs font-semibold text-slate-100 focus:outline-none cursor-pointer pr-1">
                     <option value="industrial" class="bg-slate-900 text-white">Standard MacDonald Industrial</option>
                     <option value="spring50" class="bg-slate-900 text-white">Spring 50th Anniversary</option>
+                    <option value="winter50" class="bg-slate-900 text-white">Winter 50th Anniversary</option>
                     <option value="summer" class="bg-slate-900 text-white">Summer Theme</option>
                     <option value="fall" class="bg-slate-900 text-white">Fall Theme</option>
                     <option value="holiday" selected class="bg-slate-900 text-white">Snow / Holiday Theme</option>
@@ -482,40 +486,40 @@
             <div id="ambient-layer-1" class="absolute inset-0 pointer-events-none overflow-hidden z-10"></div>
 
             <!-- Seasonal Top Architectural Rule -->
-            <div class="h-2 w-full holiday-ribbon shrink-0"></div>
+            <div class="h-3 w-full holiday-ribbon shrink-0"></div>
 
-            <!-- Compact Seasonal Welcome Header with MacDonald Logo -->
-            <div class="px-6 pt-3 pb-2.5 text-center border-b border-holiday-800 shrink-0 relative">
+            <!-- Bold Seasonal Welcome Header with MacDonald Logo -->
+            <div class="px-6 pt-6 pb-5 text-center border-b border-holiday-800 shrink-0 relative">
                 <!-- Corner Ornaments (Holiday Holly / 50th Anniversary Crest) -->
-                <div id="corner-ornament-left" class="w-8 h-8 absolute top-2.5 left-4 pointer-events-none"></div>
-                <div id="corner-ornament-right" class="w-8 h-8 absolute top-2.5 right-4 pointer-events-none"></div>
+                <div id="corner-ornament-left" class="w-12 h-12 absolute top-4 left-4 pointer-events-none"></div>
+                <div id="corner-ornament-right" class="w-12 h-12 absolute top-4 right-4 pointer-events-none"></div>
 
-                <div class="flex items-center justify-center gap-2.5">
-                    <div class="w-9 h-9 rounded-xl bg-holiday-950/90 border border-amber-500/40 p-1.5 flex items-center justify-center shadow-inner shrink-0">
+                <div class="flex items-center justify-center gap-4">
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-holiday-950/90 border-2 border-amber-500/50 p-2.5 flex items-center justify-center shadow-inner shrink-0">
                         <svg class="w-full h-full" viewBox="0 0 100 100" fill="#F37E1C" aria-label="MacDonald Industrial Supply Logo">
                             <path d="M 7 0 L 29 0 L 52 44 L 75 0 L 97 0 L 97 86 L 75 86 L 75 36 L 52 70 L 31 36 L 31 44 L 37 49 L 31 54 L 31 59 L 37 64 L 31 69 L 31 75 L 37 80 L 31 85 L 18 100 L 6 86 L 2 83 L 14 78 L 7 74 L 7 70 L 2 67 L 15 62 L 7 58 L 7 54 L 2 51 L 24 41 L 7 42 L 7 38 L 2 35 L 24 25 L 7 26 L 7 22 L 2 19 L 7 16 Z"/>
                         </svg>
                     </div>
-                    <div class="inline-flex items-center gap-1.5 text-amber-400 font-mono text-[13px] sm:text-sm font-bold tracking-[0.2em] uppercase">
-                        <span class="w-3.5 h-px bg-holiday-crimson/80"></span>
+                    <div class="inline-flex items-center gap-2.5 text-amber-400 font-mono text-base sm:text-2xl font-bold tracking-[0.2em] uppercase">
+                        <span class="w-5 h-px bg-holiday-crimson/80"></span>
                         <span id="display-season-eyebrow">SEASON’S GREETINGS</span>
-                        <span class="w-3.5 h-px bg-holiday-crimson/80"></span>
+                        <span class="w-5 h-px bg-holiday-crimson/80"></span>
                     </div>
                 </div>
-                <h1 id="display-store-name" class="font-display font-extrabold text-[28px] sm:text-[33px] tracking-tight text-white uppercase leading-none mt-1">
+                <h1 id="display-store-name" class="font-display font-extrabold text-5xl sm:text-6xl tracking-tight text-white uppercase leading-[0.95] mt-2.5">
                     MACDONALD INDUSTRIAL SUPPLY
                 </h1>
             </div>
 
             <!-- Visual-Only 2-Column x 6-Row Directory Grid (Top-to-Bottom Columns) -->
-            <div id="categories-grid" class="flex-1 p-3.5 sm:p-4 grid grid-cols-2 grid-rows-6 grid-flow-col gap-2.5 sm:gap-3 overflow-hidden relative z-0">
+            <div id="categories-grid" class="flex-1 p-3 sm:p-4 grid grid-cols-2 grid-rows-6 grid-flow-col gap-3 sm:gap-3.5 overflow-hidden relative z-0">
                 <!-- Populated dynamically via JS -->
             </div>
 
-            <!-- Minimal Footer -->
-            <div class="px-6 py-3 bg-holiday-950/80 border-t border-holiday-800 text-center shrink-0">
-                <p id="display-footer-note" class="text-xs sm:text-sm font-medium text-slate-200 tracking-wide">
-                    Happy Holidays! Need help finding a gift or part?<br><span class="text-amber-400 font-semibold">Ask any associate</span>
+            <!-- Larger High-Visibility Footer -->
+            <div class="px-6 py-4 sm:py-5 bg-holiday-950/90 border-t border-holiday-800 text-center shrink-0">
+                <p id="display-footer-note" class="text-base sm:text-xl font-semibold text-slate-100 tracking-wide leading-snug">
+                    Happy Holidays! Need help finding a gift or part?<br><span class="text-amber-400 font-extrabold uppercase tracking-wider">Ask any associate</span>
                 </p>
             </div>
         </section>
@@ -528,27 +532,27 @@
             <div id="ambient-layer-2" class="absolute inset-0 pointer-events-none overflow-hidden z-10"></div>
 
             <!-- Seasonal Top Architectural Rule -->
-            <div class="h-2 w-full holiday-ribbon shrink-0"></div>
+            <div class="h-3 w-full holiday-ribbon shrink-0"></div>
 
-            <!-- Uncluttered Header with Brand Mark -->
+            <!-- Bold Header with Brand Mark -->
             <div class="px-7 pt-6 pb-5 border-b border-holiday-800 flex items-center justify-between gap-4 shrink-0">
-                <div class="flex items-center gap-3">
-                    <div class="w-8 h-8 shrink-0">
+                <div class="flex items-center gap-3.5">
+                    <div class="w-11 h-11 sm:w-12 sm:h-12 shrink-0">
                         <svg class="w-full h-full" viewBox="0 0 100 100" fill="#F37E1C" aria-label="MacDonald Logo">
                             <path d="M 7 0 L 29 0 L 52 44 L 75 0 L 97 0 L 97 86 L 75 86 L 75 36 L 52 70 L 31 36 L 31 44 L 37 49 L 31 54 L 31 59 L 37 64 L 31 69 L 31 75 L 37 80 L 31 85 L 18 100 L 6 86 L 2 83 L 14 78 L 7 74 L 7 70 L 2 67 L 15 62 L 7 58 L 7 54 L 2 51 L 24 41 L 7 42 L 7 38 L 2 35 L 24 25 L 7 26 L 7 22 L 2 19 L 7 16 Z"/>
                         </svg>
                     </div>
-                    <h2 id="display-promo-heading" class="font-display font-extrabold text-3xl sm:text-[34px] tracking-tight text-white uppercase leading-none">
+                    <h2 id="display-promo-heading" class="font-display font-extrabold text-4xl sm:text-5xl tracking-tight text-white uppercase leading-none">
                         HOLIDAY WORKSHOP DEALS
                     </h2>
                 </div>
-                <span id="deal-counter" class="px-3 py-1 rounded-full bg-holiday-crimson/20 border border-holiday-crimson/40 font-mono text-xs font-bold text-amber-300 shrink-0">
+                <span id="deal-counter" class="px-4 py-1.5 rounded-full bg-holiday-crimson/25 border border-holiday-crimson/50 font-mono text-sm sm:text-base font-bold text-amber-300 shrink-0">
                     1 / 13
                 </span>
             </div>
 
             <!-- Bold Vertical Featured Deal Stage -->
-            <div id="featured-deal-stage" class="flex-1 px-7 py-7 flex flex-col justify-between overflow-hidden relative z-0">
+            <div id="featured-deal-stage" class="flex-1 px-6 sm:px-8 py-6 sm:py-8 flex flex-col justify-between overflow-hidden relative z-0">
                 <!-- Populated dynamically via JS -->
             </div>
 
@@ -632,26 +636,19 @@
                 </div>
 
                 <!-- Connected Google Sheet Sync Control -->
-                <div class="bg-holiday-850 px-4 py-3 rounded-xl border border-emerald-500/40 flex items-center justify-between gap-3">
-                    <div class="min-w-0">
-                        <div class="text-xs font-semibold text-emerald-300">Connected Google Sheet</div>
-                        <div id="sheet-sync-status" class="text-[11px] text-slate-400 truncate">Auto-syncs on load &amp; every 5 min</div>
-                    </div>
-                    <button type="button" onclick="syncFromGoogleSheet(true)" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition shrink-0">
-                        Sync Sheet Now
-                    </button>
-                </div>
-
-                <!-- Active Deals List -->
-                <div class="space-y-3">
-                    <div class="flex items-center justify-between">
-                        <h4 class="font-display font-bold uppercase text-sm text-slate-300 tracking-wider">Active Items in Rotation</h4>
-                        <button type="button" onclick="resetToDefaults()" class="text-xs font-semibold text-slate-400 hover:text-amber-300 transition">
-                            Reset Defaults
+                <div class="bg-holiday-850 px-4 py-3 rounded-xl border border-emerald-500/40 space-y-2.5">
+                    <div class="flex items-center justify-between gap-3">
+                        <div class="min-w-0">
+                            <div class="text-xs font-semibold text-emerald-300">Connected Google Sheet (Live CSV)</div>
+                            <div id="sheet-sync-status" class="text-[11px] text-slate-400 truncate">Auto-syncs on load &amp; every 5 min</div>
+                        </div>
+                        <button type="button" onclick="syncFromGoogleSheet(true)" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition shrink-0">
+                            Sync Sheet Now
                         </button>
                     </div>
-                    <div id="admin-deals-list" class="space-y-3">
-                        <!-- Populated via JS -->
+                    <div>
+                        <label for="sheet-csv-url-input" class="block text-[10px] font-mono uppercase text-slate-400 mb-1">Published CSV Link</label>
+                        <input type="url" id="sheet-csv-url-input" onchange="updateGoogleSheetUrl(this.value)" placeholder="https://docs.google.com/spreadsheets/d/e/.../pub?output=csv" class="w-full px-2.5 py-1.5 rounded-lg bg-holiday-950 border border-holiday-700 text-xs text-slate-200 focus:outline-none focus:border-emerald-400">
                     </div>
                 </div>
             </div>
@@ -1517,6 +1514,14 @@
                 effect: "anniversary",
                 ornament: "anniversary50"
             },
+            winter50: {
+                badgeLabel: "WINTER 50TH",
+                eyebrow: "CELEBRATING 50 YEARS • 1976–2026",
+                defaultPromoHeading: "50TH ANNIVERSARY WINTER DEALS",
+                footerHtml: `Thank you for 50 years of business! Need help?<br><span class="text-sky-300 font-semibold">Ask any associate</span>`,
+                effect: "snow",
+                ornament: "anniversary50"
+            },
             summer: {
                 badgeLabel: "SUMMER EDITION",
                 eyebrow: "SUMMER PROJECT SEASON",
@@ -1554,7 +1559,7 @@
         let dealsState = {
             promoHeading: "HOLIDAY WORKSHOP DEALS",
             slideIntervalSec: 7,
-            googleSheetCsvUrl: "https://docs.google.com/spreadsheets/d/1YXu8I7v2B1Ao0oKg-BvBXMsxhDZfwT0outvIqTOonzU/export?format=csv&gid=299012704",
+            googleSheetCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSWZyi4Xwp3weNqQI52i3r4tWzlTQ2IZyTz0gdoCXtF4IU3TxsB-LkP1Vbe-zWUFzWSJpPOL9rDpdXK/pub?gid=299012704&single=true&output=csv",
             deals: JSON.parse(JSON.stringify(DEALS_DEFAULT)),
             screen2Mode: "slideshow", // "slideshow" | "upcoming"
             upcoming: {
@@ -1717,26 +1722,26 @@
                 let mainVal = cat.value !== undefined ? String(cat.value).trim() : '';
 
                 const isLongVal = mainVal.length >= 4;
-                const valSizeClass = isLongVal ? 'text-lg sm:text-xl' : 'text-xl sm:text-2xl';
+                const valSizeClass = isLongVal ? 'text-3xl sm:text-4xl' : 'text-4xl sm:text-5xl';
                 const isBoltBins = topLabel.toUpperCase() === 'BOLT' && mainVal.toUpperCase() === 'BINS';
 
                 const iconStageMarkup = art2
-                    ? `<div class="${cat.icon === 'milwaukee' ? 'w-[74px] sm:w-[84px]' : 'w-[58px] sm:w-[66px]'} h-[66px] sm:h-[74px] flex items-center justify-center shrink-0">${art.svg}</div>
-                       <div class="${cat.icon2 === 'milwaukee' ? 'w-[74px] sm:w-[84px]' : 'w-[58px] sm:w-[66px]'} h-[66px] sm:h-[74px] flex items-center justify-center shrink-0">${art2.svg}</div>`
-                    : `<div class="w-[78px] h-[74px] sm:w-[90px] sm:h-[84px] flex items-center justify-center shrink-0">${art.svg}</div>`;
+                    ? `<div class="flex-1 h-full flex items-center justify-center min-w-0 p-1">${art.svg}</div>
+                       <div class="flex-1 h-full flex items-center justify-center min-w-0 p-1">${art2.svg}</div>`
+                    : `<div class="w-full h-full flex items-center justify-center p-2">${art.svg}</div>`;
 
                 const badgeMarkup = isBoltBins
-                    ? `<span class="font-display font-extrabold text-sm sm:text-base tracking-tight uppercase leading-[0.78]">${escapeHtml(topLabel)}</span>
-                       <span class="font-display font-extrabold text-sm sm:text-base tracking-tight uppercase leading-[0.78] -mt-1">${escapeHtml(mainVal)}</span>`
-                    : `${topLabel ? `<span class="font-mono text-[8.5px] font-bold tracking-[0.12em] uppercase opacity-90 mb-0.5">${escapeHtml(topLabel)}</span>` : ''}
+                    ? `<span class="font-display font-extrabold text-2xl sm:text-3xl tracking-tight uppercase leading-[0.88]">${escapeHtml(topLabel)}</span>
+                       <span class="font-display font-extrabold text-2xl sm:text-3xl tracking-tight uppercase leading-[0.88]">${escapeHtml(mainVal)}</span>`
+                    : `${topLabel ? `<span class="font-mono text-[10px] sm:text-xs font-bold tracking-[0.12em] uppercase opacity-95 leading-none mb-0.5">${escapeHtml(topLabel)}</span>` : ''}
                        <span class="font-display font-extrabold ${valSizeClass} tracking-tight leading-none">${escapeHtml(mainVal)}</span>`;
 
                 return `
-                    <div class="group directory-card rounded-xl p-1 flex items-center justify-start pl-2.5 sm:pl-3 transition-all shadow-md relative min-h-0 overflow-hidden">
-                        <div class="w-[128px] sm:w-[144px] h-[74px] sm:h-[84px] ${iconColor} group-hover:scale-[1.03] transition-transform duration-200 flex items-center justify-start gap-1 shrink-0">
+                    <div class="group directory-card rounded-2xl p-2 sm:p-2.5 flex flex-row items-center gap-2 transition-all shadow-lg relative min-h-0 overflow-hidden">
+                        <div class="flex-1 h-full ${iconColor} group-hover:scale-[1.03] transition-transform duration-200 flex items-center justify-center gap-1 min-w-0">
                             ${iconStageMarkup}
                         </div>
-                        <div class="absolute top-1.5 right-1.5 min-w-[44px] sm:min-w-[48px] px-1.5 py-1 rounded-lg border ${badgeStyle} shadow-md flex flex-col items-center justify-center leading-none transition-colors">
+                        <div class="shrink-0 self-stretch max-h-full min-w-[78px] sm:min-w-[92px] px-2 py-1 rounded-xl border-2 ${badgeStyle} shadow-md flex flex-col items-center justify-center leading-none transition-colors overflow-hidden">
                             ${badgeMarkup}
                         </div>
                     </div>
@@ -1744,14 +1749,14 @@
             }).join('');
         }
 
-        // Screen 2 Renderer (Holiday Deals — Optional Date Range, Upscaled Images, MacDonald "M" Logo Fallback)
+        // Screen 2 Renderer (Holiday Deals — Full-TV Scaled Typography & Media)
         function renderFeaturedDeal() {
             const stage = document.getElementById('featured-deal-stage');
             const counterEl = document.getElementById('deal-counter');
             const playbackEl = document.getElementById('deal-playback-controls');
             const progressEl = document.getElementById('deal-progress-bar');
 
-            // Upcoming Sales Override Mode
+            // Upcoming Sales Override Mode (Fills TV Screen Boldly)
             if (dealsState.screen2Mode === 'upcoming') {
                 const up = dealsState.upcoming || {};
                 const cleanImgUrl = (up.imageUrl || '').trim();
@@ -1759,25 +1764,25 @@
                 const subheading = (up.subheading || '').trim();
 
                 const mediaContent = cleanImgUrl
-                    ? `<img src="${escapeHtml(cleanImgUrl)}" alt="${escapeHtml(heading)}" class="w-full h-full object-contain rounded-2xl" style="min-width: 85%; min-height: 85%;" onerror="this.style.display='none'; this.parentElement.classList.remove('bg-white', 'p-3'); this.parentElement.classList.add('bg-holiday-850', 'p-8'); this.nextElementSibling.classList.remove('hidden');">
+                    ? `<img src="${escapeHtml(cleanImgUrl)}" alt="${escapeHtml(heading)}" class="w-full h-full object-contain rounded-3xl" style="min-width: 90%; min-height: 90%;" onerror="this.style.display='none'; this.parentElement.classList.remove('bg-white', 'p-4'); this.parentElement.classList.add('bg-holiday-850', 'p-8'); this.nextElementSibling.classList.remove('hidden');">
                        <div class="hidden w-full h-full flex items-center justify-center">${MACDONALD_M_LOGO_SVG}</div>`
                     : MACDONALD_M_LOGO_SVG;
 
                 stage.innerHTML = `
-                    <div class="animate-deal-enter flex-1 flex flex-col items-center justify-center text-center gap-7 py-2">
-                        <div class="bg-amber-400 text-holiday-950 px-7 py-2.5 rounded-full font-display font-extrabold text-2xl sm:text-3xl tracking-[0.14em] uppercase shadow-xl">
+                    <div class="animate-deal-enter flex-1 flex flex-col items-center justify-evenly text-center gap-6 py-4">
+                        <div class="bg-amber-400 text-holiday-950 px-12 py-4 rounded-full font-display font-extrabold text-5xl sm:text-6xl tracking-[0.14em] uppercase shadow-2xl">
                             COMING SOON
                         </div>
 
-                        <div class="w-64 h-64 sm:w-80 sm:h-80 rounded-3xl ${cleanImgUrl ? 'bg-white p-3' : 'bg-holiday-850 p-8'} border-2 border-amber-500/45 flex items-center justify-center shadow-2xl shrink-0 relative overflow-hidden">
+                        <div class="w-[86%] max-w-[540px] aspect-square max-h-[48vh] rounded-[2.5rem] ${cleanImgUrl ? 'bg-white p-4' : 'bg-holiday-850 p-8'} border-4 border-amber-500/55 flex items-center justify-center shadow-2xl shrink-0 relative overflow-hidden">
                             ${mediaContent}
                         </div>
 
-                        <div class="space-y-3 max-w-lg px-2">
-                            <h3 class="font-display font-extrabold text-4xl sm:text-5xl text-white leading-[1.04] uppercase tracking-tight">
+                        <div class="space-y-5 max-w-3xl px-2">
+                            <h3 class="font-display font-extrabold text-6xl sm:text-8xl text-white leading-[0.94] uppercase tracking-tight">
                                 ${escapeHtml(heading)}
                             </h3>
-                            ${subheading ? `<p class="text-base sm:text-xl font-medium text-amber-200/95 leading-snug">${escapeHtml(subheading)}</p>` : ''}
+                            ${subheading ? `<p class="text-2xl sm:text-4xl font-semibold text-amber-200/95 leading-snug">${escapeHtml(subheading)}</p>` : ''}
                         </div>
                     </div>
                 `;
@@ -1791,7 +1796,7 @@
             if (playbackEl) playbackEl.classList.remove('hidden');
 
             if (!dealsState.deals.length) {
-                stage.innerHTML = `<div class="m-auto text-center text-slate-300">No active holiday deals. Open "Manage Holiday Deals" to add promotions.</div>`;
+                stage.innerHTML = `<div class="m-auto text-center text-slate-300 text-xl">No active holiday deals. Open "Manage Signage" to add promotions.</div>`;
                 return;
             }
 
@@ -1799,7 +1804,7 @@
             const deal = dealsState.deals[currentDealIndex];
 
             const badgeColors = {
-                crimson: 'bg-holiday-crimson text-white border border-amber-300/40',
+                crimson: 'bg-holiday-crimson text-white border-2 border-amber-300/45',
                 gold: 'bg-amber-400 text-holiday-950',
                 emerald: 'bg-holiday-emerald text-holiday-950'
             };
@@ -1814,43 +1819,43 @@
                 : (cleanBrand || cleanSku);
 
             const mediaContent = cleanImgUrl
-                ? `<img src="${escapeHtml(cleanImgUrl)}" alt="${escapeHtml(deal.title)}" class="w-full h-full object-contain rounded-2xl scale-105" style="min-width: 82%; min-height: 82%;" onerror="this.style.display='none'; this.parentElement.classList.remove('bg-white', 'p-2.5'); this.parentElement.classList.add('bg-holiday-850', 'p-5'); this.nextElementSibling.classList.remove('hidden');">
+                ? `<img src="${escapeHtml(cleanImgUrl)}" alt="${escapeHtml(deal.title)}" class="w-full h-full object-contain rounded-2xl scale-105" style="min-width: 86%; min-height: 86%;" onerror="this.style.display='none'; this.parentElement.classList.remove('bg-white', 'p-3'); this.parentElement.classList.add('bg-holiday-850', 'p-6'); this.nextElementSibling.classList.remove('hidden');">
                    <div class="hidden w-full h-full flex items-center justify-center">${MACDONALD_M_LOGO_SVG}</div>`
                 : MACDONALD_M_LOGO_SVG;
 
             stage.innerHTML = `
-                <div key="${deal.id}" class="animate-deal-enter flex-1 flex flex-col items-center justify-between text-center gap-4">
+                <div key="${deal.id}" class="animate-deal-enter flex-1 flex flex-col items-center justify-center text-center gap-5 sm:gap-6 py-2">
                     <!-- Top Festive Promo Badge -->
-                    <div class="${badgeClass} px-6 py-2 rounded-full font-display font-extrabold text-2xl sm:text-3xl tracking-wider uppercase shadow-lg">
+                    <div class="${badgeClass} px-8 py-2.5 rounded-full font-display font-extrabold text-3xl sm:text-4xl tracking-wider uppercase shadow-xl shrink-0">
                         ${escapeHtml(deal.badge)}
                     </div>
 
-                    <!-- Upscaled Product Photo (Website URL) or MacDonald "M" Logo Fallback -->
-                    <div class="w-48 h-48 sm:w-56 sm:h-56 rounded-3xl ${cleanImgUrl ? 'bg-white p-2.5' : 'bg-holiday-850 p-5'} border border-amber-500/35 flex items-center justify-center shadow-inner my-0.5 shrink-0 relative overflow-hidden">
+                    <!-- Large Product Photo (Website URL) or MacDonald "M" Logo Fallback -->
+                    <div class="w-[82%] max-w-[460px] aspect-square max-h-[46vh] rounded-3xl ${cleanImgUrl ? 'bg-white p-3.5' : 'bg-holiday-850 p-6'} border-2 border-amber-500/40 flex items-center justify-center shadow-inner relative overflow-hidden shrink-0">
                         ${mediaContent}
                     </div>
 
                     <!-- Brand & SKU Eyebrow, Title & 1-Line Detail -->
-                    <div class="space-y-1.5 max-w-md">
-                        ${eyebrowText ? `<div class="font-mono text-xs sm:text-sm font-bold tracking-[0.2em] text-amber-400 uppercase">${escapeHtml(eyebrowText)}</div>` : ''}
-                        <h3 class="font-display font-extrabold text-2xl sm:text-[31px] text-white leading-[1.08] uppercase">
+                    <div class="space-y-2.5 max-w-3xl px-1 shrink-0">
+                        ${eyebrowText ? `<div class="font-mono text-lg sm:text-2xl font-bold tracking-[0.2em] text-amber-400 uppercase">${escapeHtml(eyebrowText)}</div>` : ''}
+                        <h3 class="font-display font-extrabold text-5xl sm:text-6xl text-white leading-[1.02] uppercase">
                             ${escapeHtml(deal.title)}
                         </h3>
-                        <p class="text-xs sm:text-sm text-slate-300 leading-snug pt-0.5">
+                        <p class="text-xl sm:text-3xl font-medium text-slate-200 leading-snug pt-1">
                             ${escapeHtml(deal.desc)}
                         </p>
                     </div>
 
                     <!-- High-Impact Price Block + Optional Sale Valid Date Range + Fixed Disclaimer -->
-                    <div class="w-full deal-price-box rounded-2xl py-3.5 px-6 flex flex-col items-center justify-center gap-1">
-                        <div class="flex items-baseline justify-center gap-4">
-                            <div class="font-display font-extrabold text-5xl sm:text-6xl text-white tracking-tight leading-none">
-                                <span class="text-2xl sm:text-3xl deal-price-currency align-top mr-0.5">$</span>${escapeHtml(deal.salePrice)}
+                    <div class="w-full max-w-3xl deal-price-box rounded-3xl py-6 sm:py-7 px-8 flex flex-col items-center justify-center gap-2 shrink-0">
+                        <div class="flex items-baseline justify-center gap-6">
+                            <div class="font-display font-extrabold text-7xl sm:text-8xl text-white tracking-tight leading-none">
+                                <span class="text-4xl sm:text-5xl deal-price-currency align-top mr-1">$</span>${escapeHtml(deal.salePrice)}
                             </div>
-                            ${cleanOrigPrice ? `<div class="font-mono text-xl sm:text-2xl text-slate-400 line-through decoration-red-500 decoration-2">$${escapeHtml(cleanOrigPrice)}</div>` : ''}
+                            ${cleanOrigPrice ? `<div class="font-mono text-3xl sm:text-4xl text-slate-400 line-through decoration-red-500 decoration-[3px]">$${escapeHtml(cleanOrigPrice)}</div>` : ''}
                         </div>
-                        ${cleanValidDates ? `<div class="font-mono text-xs sm:text-[13px] font-semibold tracking-wider text-amber-300/95 uppercase pt-0.5">${escapeHtml(cleanValidDates)}</div>` : ''}
-                        <div class="text-xs italic text-slate-300/90 tracking-wide">While supplies last</div>
+                        ${cleanValidDates ? `<div class="font-mono text-lg sm:text-2xl font-bold tracking-wider text-amber-300 uppercase pt-1">${escapeHtml(cleanValidDates)}</div>` : ''}
+                        <div class="text-lg sm:text-2xl italic text-slate-200/95 tracking-wide">While supplies last</div>
                     </div>
                 </div>
             `;
@@ -1993,10 +1998,10 @@
         }
 
         function renderAdminLists() {
-            // 1. Deals list (Screen 2)
+            // 1. Deals list (Screen 2) — guarded in case the inline list container is hidden/removed
             const dealsList = document.getElementById('admin-deals-list');
-
-            dealsList.innerHTML = dealsState.deals.map((d, idx) => `
+            if (dealsList) {
+                dealsList.innerHTML = dealsState.deals.map((d, idx) => `
                 <div class="bg-holiday-850 border border-holiday-700 p-3.5 rounded-xl space-y-2.5">
                     <div class="flex items-center justify-between gap-2">
                         <div class="flex items-center gap-2">
@@ -2054,7 +2059,8 @@
                         <input type="url" value="${escapeHtml(d.imageUrl || '')}" placeholder="https://yourwebsite.com/images/product.jpg (blank = M logo)" onchange="updateDeal(${idx}, 'imageUrl', this.value)" class="flex-1 px-2.5 py-1 rounded-lg bg-holiday-950 border border-holiday-700 text-xs text-slate-200 focus:outline-none focus:border-amber-500">
                     </div>
                 </div>
-            `).join('');
+                `).join('');
+            }
 
             document.getElementById('setting-interval').value = dealsState.slideIntervalSec;
             document.getElementById('interval-val').textContent = `${dealsState.slideIntervalSec}s`;
@@ -2075,29 +2081,15 @@
             if (upHeading) upHeading.value = dealsState.upcoming.heading || '';
             if (upSub) upSub.value = dealsState.upcoming.subheading || '';
             if (upImg) upImg.value = dealsState.upcoming.imageUrl || '';
+
+            const sheetUrlInput = document.getElementById('sheet-csv-url-input');
+            if (sheetUrlInput) sheetUrlInput.value = dealsState.googleSheetCsvUrl || '';
         }
 
-        function toggleUpcomingSalesMode() {
-            dealsState.screen2Mode = dealsState.screen2Mode === 'upcoming' ? 'slideshow' : 'upcoming';
-            progressPercent = 0;
-            renderStoreHeader();
-            renderFeaturedDeal();
-            renderAdminLists();
-            showToast(dealsState.screen2Mode === 'upcoming' ? 'Screen 2 set to Upcoming Sales mode' : 'Screen 2 resumed Live Slideshow');
-        }
-
-        function updateUpcomingSales() {
-            const upHeading = document.getElementById('upcoming-heading-input');
-            const upSub = document.getElementById('upcoming-subheading-input');
-            const upImg = document.getElementById('upcoming-image-input');
-            if (!upHeading || !upSub || !upImg) return;
-            dealsState.upcoming = {
-                heading: upHeading.value,
-                subheading: upSub.value,
-                imageUrl: upImg.value
-            };
-            if (dealsState.screen2Mode === 'upcoming') {
-                renderFeaturedDeal();
+        function updateGoogleSheetUrl(val) {
+            dealsState.googleSheetCsvUrl = String(val || '').trim();
+            if (dealsState.googleSheetCsvUrl) {
+                syncFromGoogleSheet(true);
             }
         }
 
@@ -2207,15 +2199,48 @@
         }
 
         async function syncFromGoogleSheet(showFeedback = false) {
-            const url = (dealsState.googleSheetCsvUrl || '').trim();
+            const rawUrl = (dealsState.googleSheetCsvUrl || '').trim();
             const statusEl = document.getElementById('sheet-sync-status');
-            if (!url) return;
+            if (!rawUrl) return;
+
+            // Normalize edit/share URLs automatically to CSV export endpoint
+            let csvUrl = rawUrl;
+            const sheetMatch = rawUrl.match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/);
+            const gidMatch = rawUrl.match(/gid=([0-9]+)/);
+            if (sheetMatch && !rawUrl.includes('/export') && !rawUrl.includes('output=csv')) {
+                const gidParam = gidMatch ? `&gid=${gidMatch[1]}` : '';
+                csvUrl = `https://docs.google.com/spreadsheets/d/${sheetMatch[1]}/export?format=csv${gidParam}`;
+            }
 
             try {
                 if (statusEl) statusEl.textContent = 'Syncing from Google Sheet...';
-                const res = await fetch(url, { cache: 'no-store' });
-                if (!res.ok) throw new Error(`HTTP ${res.status}`);
-                const csvText = await res.text();
+                const attempts = [
+                    { label: 'Direct', url: csvUrl },
+                    { label: 'CorsProxy', url: `https://corsproxy.io/?${encodeURIComponent(csvUrl)}` },
+                    { label: 'AllOrigins', url: `https://api.allorigins.win/raw?url=${encodeURIComponent(csvUrl)}` }
+                ];
+
+                let csvText = '';
+                let lastErr = null;
+                for (const attempt of attempts) {
+                    try {
+                        const res = await fetch(attempt.url, { cache: 'no-store' });
+                        if (!res.ok) throw new Error(`${attempt.label} HTTP ${res.status}`);
+                        const text = await res.text();
+                        if (text.trim().startsWith('<!DOCTYPE') || text.trim().startsWith('<html')) {
+                            throw new Error('Sheet returned HTML login page — ensure Publish to web (.csv) is enabled');
+                        }
+                        csvText = text;
+                        break;
+                    } catch (err) {
+                        lastErr = err;
+                    }
+                }
+
+                if (!csvText) {
+                    throw lastErr || new Error('Network blocked (test on your live GitHub Pages URL)');
+                }
+
                 const rows = parseCsvRows(csvText);
                 const parsedDeals = mapSheetRowsToDeals(rows);
 
@@ -2232,8 +2257,9 @@
                     if (showFeedback) showToast('No valid rows found in Google Sheet');
                 }
             } catch (err) {
-                if (statusEl) statusEl.textContent = 'Using built-in deals (check sheet sharing)';
-                if (showFeedback) showToast('Sync failed — make sure the Google Sheet is published/shared');
+                console.error('Google Sheet Sync Error:', err);
+                if (statusEl) statusEl.textContent = `Sync blocked: ${err.message}`;
+                if (showFeedback) showToast(`Sync failed: ${err.message}`);
             }
         }
 
