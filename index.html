@@ -1722,7 +1722,7 @@
                 let mainVal = cat.value !== undefined ? String(cat.value).trim() : '';
 
                 const isLongVal = mainVal.length >= 4;
-                const valSizeClass = isLongVal ? 'text-3xl sm:text-4xl' : 'text-4xl sm:text-5xl';
+                const valSizeClass = isLongVal ? 'text-4xl sm:text-5xl' : 'text-5xl sm:text-6xl';
                 const isBoltBins = topLabel.toUpperCase() === 'BOLT' && mainVal.toUpperCase() === 'BINS';
 
                 const iconStageMarkup = art2
@@ -1731,9 +1731,9 @@
                     : `<div class="w-full h-full flex items-center justify-center p-2">${art.svg}</div>`;
 
                 const badgeMarkup = isBoltBins
-                    ? `<span class="font-display font-extrabold text-2xl sm:text-3xl tracking-tight uppercase leading-[0.88]">${escapeHtml(topLabel)}</span>
-                       <span class="font-display font-extrabold text-2xl sm:text-3xl tracking-tight uppercase leading-[0.88]">${escapeHtml(mainVal)}</span>`
-                    : `${topLabel ? `<span class="font-mono text-[10px] sm:text-xs font-bold tracking-[0.12em] uppercase opacity-95 leading-none mb-0.5">${escapeHtml(topLabel)}</span>` : ''}
+                    ? `<span class="font-display font-extrabold text-3xl sm:text-4xl tracking-tight uppercase leading-[0.86]">${escapeHtml(topLabel)}</span>
+                       <span class="font-display font-extrabold text-3xl sm:text-4xl tracking-tight uppercase leading-[0.86]">${escapeHtml(mainVal)}</span>`
+                    : `${topLabel ? `<span class="font-mono text-xs sm:text-sm font-bold tracking-[0.12em] uppercase opacity-95 leading-none mb-0.5">${escapeHtml(topLabel)}</span>` : ''}
                        <span class="font-display font-extrabold ${valSizeClass} tracking-tight leading-none">${escapeHtml(mainVal)}</span>`;
 
                 return `
@@ -1741,7 +1741,7 @@
                         <div class="flex-1 h-full ${iconColor} group-hover:scale-[1.03] transition-transform duration-200 flex items-center justify-center gap-1 min-w-0">
                             ${iconStageMarkup}
                         </div>
-                        <div class="shrink-0 self-stretch max-h-full min-w-[78px] sm:min-w-[92px] px-2 py-1 rounded-xl border-2 ${badgeStyle} shadow-md flex flex-col items-center justify-center leading-none transition-colors overflow-hidden">
+                        <div class="shrink-0 self-start w-[82px] sm:w-[96px] aspect-square px-1.5 py-1 rounded-xl border-2 ${badgeStyle} shadow-md flex flex-col items-center justify-center leading-none transition-colors overflow-hidden">
                             ${badgeMarkup}
                         </div>
                     </div>
@@ -2091,6 +2091,41 @@
             if (dealsState.googleSheetCsvUrl) {
                 syncFromGoogleSheet(true);
             }
+        }
+
+        function toggleUpcomingSalesMode() {
+            dealsState.screen2Mode = dealsState.screen2Mode === 'upcoming' ? 'slideshow' : 'upcoming';
+            renderStoreHeader();
+            renderFeaturedDeal();
+            renderAdminLists();
+            showToast(
+                dealsState.screen2Mode === 'upcoming'
+                    ? 'Screen 2 switched to Upcoming Sales mode'
+                    : 'Screen 2 switched to Live Slideshow mode'
+            );
+        }
+
+        function updateUpcomingSales() {
+            const headingEl = document.getElementById('upcoming-heading-input');
+            const subEl = document.getElementById('upcoming-subheading-input');
+            const imgEl = document.getElementById('upcoming-image-input');
+            dealsState.upcoming = {
+                heading: headingEl ? headingEl.value : '',
+                subheading: subEl ? subEl.value : '',
+                imageUrl: imgEl ? imgEl.value.trim() : ''
+            };
+            if (dealsState.screen2Mode === 'upcoming') {
+                renderFeaturedDeal();
+            }
+        }
+
+        function updateSlideInterval(val) {
+            const sec = parseInt(val, 10) || 7;
+            dealsState.slideIntervalSec = sec;
+            const intervalLabel = document.getElementById('interval-val');
+            if (intervalLabel) intervalLabel.textContent = `${sec}s`;
+            progressPercent = 0;
+            startSlideTimer();
         }
 
         // ==========================================
